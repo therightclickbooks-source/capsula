@@ -214,6 +214,29 @@ module.exports = async function(browser){
       f.scena === 'done' && !f.scorre && f.gestDentro && f.operatoreNascosto && f.puntino && f.dettagli, JSON.stringify(f));
     await p.close(); }
 
+  /* 10 · v200 · «Apri» sul check-in del totem porta dritto al protocollo.
+     Il totem non chiede la pressione a chi non riconosce (nome non
+     confermato): prima il gestionale si fermava alle domande, alla 0. */
+  { const {ctx, p} = await apri(browser, {width:1080, height:1920}, true);
+    p.on('pageerror', e => errori.push(e.message));
+    const r = await p.evaluate(() => {
+      const ck = (id, quiz) => ({id, quando: new Date().toISOString(), clienteId: null, nome:'Eliana', cognome:'Prova', cell:'', op:null, quiz});
+      DB.operators = [{id:'o1', nome:'Raffaele'}];
+      DB.checkins = [ck('k1', {activity:'riposo', giornata:'tranquilla', zones:[], zmode:'nessuna', goal:'energia', mood:'stanco', aria:'', seq:1}),
+                     ck('k2', {activity:'riposo', giornata:'tranquilla', zones:[], zmode:'nessuna', mood:'stanco', aria:'', seq:1})];
+      DB.checkins[1].op = 'o1';
+      apriCheckin('k1');
+      const a = {vista: VIEW.name, pressione: quizState.pressione};
+      NAV = []; go('home'); apriCheckin('k2');
+      const S = activeQuizSteps();
+      return {a, b: {vista: VIEW.name, domanda: (S[quizState.step] || {}).k}};
+    });
+    tac.t('«Apri» sul check-in del totem va dritto al protocollo anche senza la pressione (usa quella abituale)',
+      r.a.vista === 'proposal' && r.a.pressione === 'abituale', JSON.stringify(r.a));
+    tac.t('se manca davvero una risposta si apre quella domanda, non la domanda 0 dell\'operatore',
+      r.b.vista === 'quiz' && r.b.domanda === 'goal', JSON.stringify(r.b));
+    await ctx.close(); }
+
   tac.t('nessun errore di pagina', !errori.length, errori.join(' | '));
   return tac;
 };
