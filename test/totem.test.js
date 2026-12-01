@@ -237,6 +237,71 @@ module.exports = async function(browser){
       r.b.vista === 'quiz' && r.b.domanda === 'goal', JSON.stringify(r.b));
     await ctx.close(); }
 
+  /* 11 · v201 · sul totem vero il primo tocco dopo la vetrina chiede lo
+     schermo intero: la barra sparisce e la pagina si sposta. Se succede
+     prima del click il tocco va perso (si resta sulla Home). E il tasto
+     non deve stringersi sotto il dito: «Apri ›» sta sul bordo della riga. */
+  for(const dove of ['apri', 'bordo']){
+    const ctx = await browser.newContext({viewport:{width:1080, height:1920}, isMobile:true, hasTouch:true, deviceScaleFactor:1});
+    const p = await ctx.newPage();
+    p.on('pageerror', e => errori.push(e.message));
+    const d = archivio(true);
+    d.operators = [{id:'o1', nome:'Raffaele'}];
+    d.checkins = [{id:'k1', quando:new Date().toISOString(), clienteId:'c1', nome:'Eliana', cognome:'Prova', cell:'', op:'o1',
+      quiz:{activity:'riposo', giornata:'tranquilla', zones:['glutei','gambe','piedi'], zmode:null, goal:'drenaggio', mood:'stanco', pressione:'media', aria:'completo', seq:1}}];
+    await p.addInitScript(dd => { try{ localStorage.setItem('zfl_app_v1', JSON.stringify(dd)); }catch(e){}
+      /* lo schermo intero finto: la pagina sale come quando sparisce la barra */
+      Element.prototype.requestFullscreen = function(){ document.body.style.paddingTop = '170px'; return Promise.resolve(); }; }, d);
+    await p.goto(GESTIONALE); await p.waitForTimeout(800);
+    if(dove === 'apri') await p.locator('.cwrow .cw-t i').first().tap();
+    else { const r = await p.locator('.cwrow').first().boundingBox(); await p.touchscreen.tap(r.x + r.width - 5, r.y + r.height / 2); }
+    await p.waitForTimeout(500);
+    const v = await p.evaluate(() => typeof VIEW !== 'undefined' ? VIEW.name : 'altra pagina: ' + location.pathname.split('/').slice(-2).join('/'));
+    tac.t(dove === 'apri' ? 'sul totem, col primo tocco che porta lo schermo intero, «Apri» del check-in apre il protocollo (non resta sulla Home)'
+      : 'un tocco sul bordo destro della riga del check-in (dove sta «Apri ›») non va perso', v === 'proposal', v);
+    await ctx.close();
+  }
+
+  /* 12 · v201 · alta e bassa a qualsiasi minuto, anche a seduta in corso.
+     Il caso vero: seduta da 15 minuti, alta accesa all'11° e confermata,
+     poi la bassa a 4-5 minuti dalla fine: il timer non la chiedeva mai */
+  { const {ctx, p} = await apri(browser, {width:1080, height:1920}, true);
+    p.on('pageerror', e => errori.push(e.message));
+    const r = await p.evaluate(() => {
+      DB.clients[0].nome = 'Eliana'; DB.sessions = [];
+      quizState = {clientId:'c1', activity:'riposo', giornata:'tranquilla', goal:'relax', zones:['cervicale','lombare'], mood:'stanco', prefSoloAria:false};
+      NAV = [{name:'home'}]; VIEW = {name:'proposal'}; render();
+      const o = {durata: currentProt.S.timer};
+      document.getElementById('qd-tempo').click();
+      TM.acc = 11*60 + 10; TM.t0 = TM_NOW(); tmTick(); pTab('regola');
+      rtRif('up', 'on'); o.alta = tmStato(tmEl()).fase + ' ' + (tmStato(tmEl()).e || {}).id;
+      TM.ack['refa'] = 1; TM.acc = 11*60 + 50; TM.t0 = TM_NOW(); tmTick();
+      rtRif('dn', 'on'); const s = tmStato(tmEl()); o.bassa = s.fase + ' ' + (s.e || {}).id;
+      TM.acc = 12*60 + 30; TM.t0 = TM_NOW(); tmTick(); o.dopo40 = tmStato(tmEl()).fase;
+      rtRif('dn', 'da', 10); o.passato = currentProt.manualBasso.da;
+      o.minuti = [...document.querySelectorAll('#regola [data-anc^="dn-da-"]')].map(x => x.textContent.trim()).join(' ');
+      return o; });
+    tac.t('seduta da 15\': con l\'alta già accesa e confermata, la bassa aggiunta dopo chiede subito «Accendi» e l\'avviso resta',
+      r.durata === 15 && r.alta === 'attiva ref' && r.bassa === 'attiva bas' && r.dopo40 === 'attiva', JSON.stringify(r));
+    tac.t('a seduta in corso un minuto già passato vale «adesso», e si offrono solo «⚡ Adesso» e i minuti che mancano',
+      r.passato === 12 && /^⚡ Adesso( \d+:00)+$/.test(r.minuti), JSON.stringify(r));
+    await ctx.close(); }
+
+  /* 13 · v201 · alta e bassa allineate riga per riga; il Foot Roller a parte */
+  { const {ctx, p} = await apri(browser, {width:1080, height:1920}, true);
+    p.on('pageerror', e => errori.push(e.message));
+    const r = await p.evaluate(() => {
+      quizState = {clientId:'c1', activity:'riposo', giornata:'scrivania', goal:'sollievo', zones:['cervicale','lombare'], mood:'stanco', pressione:'media', prefSoloAria:false};
+      NAV = [{name:'home'}]; VIEW = {name:'proposal', ptab:'regola'}; render();
+      if(!currentProt.manualRef) rtRif('up', 'on'); if(!currentProt.manualBasso) rtRif('dn', 'on');
+      const top = s => [...document.querySelectorAll('#regola .rcrif.' + s + ' .rp-t')].map(x => Math.round(x.getBoundingClientRect().top)).join(',');
+      const piedi = document.querySelector('#regola .rcfoot');
+      piedi.querySelector('[data-anc="dn-plantare-3"]').click();
+      return {up: top('up'), dn: top('dn'), fuoriDallaBassa: !!piedi && !piedi.closest('.rcrif'), livello: currentProt.manualBasso.plantare}; });
+    tac.t('rifinitura alta e bassa con zona, tecnica, larghezza, intervallo e minuti alla stessa altezza', r.up === r.dn && r.up.split(',').length === 5, JSON.stringify(r));
+    tac.t('l\'intensità del Foot Roller sta in una sezione a parte e si regola da lì', r.fuoriDallaBassa && r.livello === 3, JSON.stringify(r));
+    await ctx.close(); }
+
   tac.t('nessun errore di pagina', !errori.length, errori.join(' | '));
   return tac;
 };
