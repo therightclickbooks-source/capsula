@@ -21,9 +21,13 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      # Si pubblica SOLO l'app (stesso indirizzo /capsula/app/ per totem e tablet).
+      # Guida operativa, gift card, codici Apps Script, prove e README restano
+      # nel repository ma fuori dal sito: la capsula non si mostra al pubblico.
+      - run: mkdir -p _site && cp -r app _site/app
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       # GitHub a volte non «vede» subito il pacchetto appena caricato e la
       # pubblicazione si ferma con «No artifacts named github-pages»: si aspetta un poco
       - run: sleep 20
