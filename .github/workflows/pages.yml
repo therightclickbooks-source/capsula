@@ -1,7 +1,7 @@
 name: Pubblica Zenith su GitHub Pages
 on:
   push:
-    branches: [ "claude/recovery-capsule-guide-it-bk223y" ]
+    branches: [ "main" ]
   workflow_dispatch:
 permissions:
   contents: read
