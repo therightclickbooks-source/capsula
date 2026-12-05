@@ -295,11 +295,37 @@ module.exports = async function(browser){
       NAV = [{name:'home'}]; VIEW = {name:'proposal', ptab:'regola'}; render();
       if(!currentProt.manualRef) rtRif('up', 'on'); if(!currentProt.manualBasso) rtRif('dn', 'on');
       const top = s => [...document.querySelectorAll('#regola .rcrif.' + s + ' .rp-t')].map(x => Math.round(x.getBoundingClientRect().top)).join(',');
+      const righe = {up: top('up'), dn: top('dn')};
       const piedi = document.querySelector('#regola .rcfoot');
-      piedi.querySelector('[data-anc="dn-plantare-3"]').click();
-      return {up: top('up'), dn: top('dn'), fuoriDallaBassa: !!piedi && !piedi.closest('.rcrif'), livello: currentProt.manualBasso.plantare}; });
+      piedi.querySelector('[data-anc="piedi-3"]').click();
+      const conRif = {fuoriDallaBassa: !piedi.closest('.rcrif'), livello: currentProt.piedi};
+      /* v202 · e senza nessuna rifiniture: si regola lo stesso */
+      rtRif('up', 'on'); rtRif('dn', 'on');
+      const senza = {alta: !!currentProt.manualRef, bassa: !!currentProt.manualBasso};
+      document.querySelector('#regola .rcfoot [data-anc="piedi-2"]').click();
+      senza.livello = currentProt.piedi; senza.acceso = currentProt.S.plantari > 0;
+      senza.quadrante = [...document.querySelectorAll('.quad .qd-s')].map(x => x.textContent).find(x => /Foot Roller/.test(x)) || '';
+      return {up: righe.up, dn: righe.dn, fuoriDallaBassa: conRif.fuoriDallaBassa, livello: conRif.livello, senza}; });
     tac.t('rifinitura alta e bassa con zona, tecnica, larghezza, intervallo e minuti alla stessa altezza', r.up === r.dn && r.up.split(',').length === 5, JSON.stringify(r));
     tac.t('l\'intensità del Foot Roller sta in una sezione a parte e si regola da lì', r.fuoriDallaBassa && r.livello === 3, JSON.stringify(r));
+    tac.t('v202 · senza nessuna rifinitura l\'intensità del Foot Roller si regola lo stesso, e il quadrante la mostra',
+      !r.senza.alta && !r.senza.bassa && r.senza.livello === 2 && r.senza.acceso && /LIVELLO 2/.test(r.senza.quadrante), JSON.stringify(r.senza));
+    await ctx.close(); }
+
+  /* 14 · v202 · la firma sul totem: a schermo intero la pagina e' ingrandita
+     (zoom ~1,5) e il tratto finiva lontano dal dito */
+  { const {ctx, p} = await apri(browser, {width:1080, height:1920}, true);
+    p.on('pageerror', e => errori.push(e.message));
+    await p.evaluate(() => editClient('c1')); await p.waitForTimeout(400);
+    await p.evaluate(() => { document.documentElement.style.zoom = '1.5'; document.getElementById('sigpad').scrollIntoView({block:'center'}); });
+    await p.waitForTimeout(200);
+    const b = await p.evaluate(() => { const r = document.getElementById('sigpad').getBoundingClientRect(); return {x:r.left, y:r.top, w:r.width, h:r.height}; });
+    await p.mouse.move(b.x + b.w * 0.40, b.y + b.h * 0.5); await p.mouse.down();
+    await p.mouse.move(b.x + b.w * 0.60, b.y + b.h * 0.5, {steps:8}); await p.mouse.up();
+    const ink = await p.evaluate(() => { const cv = document.getElementById('sigpad'), c = cv.getContext('2d');
+      const area = (fx, fy) => { const x = Math.round(cv.width * fx), y = Math.round(cv.height * fy), d = c.getImageData(x - 4, y - 4, 9, 9).data; let m = 0; for(let i = 3; i < d.length; i += 4) m = Math.max(m, d[i]); return m; };
+      return {sottoIlDito: area(0.5, 0.5), lontano: area(0.75, 0.75)}; });
+    tac.t('sul totem a schermo intero (pagina ingrandita) la firma resta sotto il dito', ink.sottoIlDito > 0 && ink.lontano === 0, JSON.stringify(ink));
     await ctx.close(); }
 
   tac.t('nessun errore di pagina', !errori.length, errori.join(' | '));

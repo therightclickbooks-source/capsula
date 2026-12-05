@@ -183,10 +183,10 @@ module.exports = async function(browser){
     out.mano = {prev: document.getElementById('rc_prev').textContent, atteso: MOTORE.nomeProtocollo('P08', Sm, null, MOTORE.varianteNome('P08', undefined, ['braccia'])),
       ok: !document.getElementById('rc_ok').disabled, leg: document.querySelectorAll('#rc_par .rcch b').length,
       spenta: ((document.querySelector('#rc_par .rp-z.off b') || {}).textContent || '').trim()};
-    rcExtra(); rcRif('up','on'); rcRif('up','tkey','SHIATSU'); rcRif('dn','on'); rcRif('dn','plantare',2); rcRif('dn','da',24);
+    rcExtra(); rcRif('up','on'); rcRif('up','tkey','SHIATSU'); rcRif('dn','on'); rcSet('piedi',2); rcRif('dn','da',24);
     document.getElementById('rc_data').value = '2026-11-01'; rcSalva();
     const u = DB.sessions[DB.sessions.length - 1];
-    out.rif = {up: u.manualRef && u.manualRef.tkey, upDa: u.manualRef && u.manualRef.da, dnPiedi: u.manualBasso && u.manualBasso.plantare,
+    out.rif = {up: u.manualRef && u.manualRef.tkey, upDa: u.manualRef && u.manualRef.da, dnPiedi: u.piedi,
       piano: pianoSeduta({S:u.settings, manualRef:u.manualRef, manualBasso:u.manualBasso, fam:u.fam, prog:u.prog}).eventi.map(e => e.id + ':' + e.a).join(',')};
     out.manoSalvata = {nome: u.nome, zCode: u.zCode, aria: u.aria, spente: u.spente, timer: u.settings.timer, foot: u.settings.plantari};
     /* nel futuro no */
