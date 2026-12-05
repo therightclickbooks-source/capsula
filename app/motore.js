@@ -575,7 +575,8 @@ function varianteDaNome(prog, vNome, spente){
 /* il nome di un protocollo, con le sue zone spente */
 function nomeDi(p, zone){
   if(!p) return '';
-  return nomeProtocollo(p.prog, p.S, p.prog === 'P23' ? zone : null, varianteNome(p.prog, p.variante, p.spente));
+  return nomeProtocollo(p.prog, p.S, p.prog === 'P23' ? zone : null, varianteNome(p.prog, p.variante, p.spente),
+    p.piedi != null ? p.piedi : (p.manualBasso && p.manualBasso.plantare) | 0);
 }
 
 /* ══ IL NOME DEL PROTOCOLLO ══
@@ -619,36 +620,114 @@ const NOME_B = ['Harbor','Dune','Meadow','Tide','Ember','Horizon','Lagoon','Vall
   'Plateau','Savanna','Blossom','Magnolia','Jasmine','Gardenia','Camellia','Peony','Iris','Sky',
   'Rainbow','Comet','Galaxy','Nebula','Solstice','Equinox','Season','Waterfall','Fountain','Spring',
   'Glade','Brook','Cascade','Sunrise'];
-/* la terza parola dice la categoria: quattro per ognuna, scelte sul suo carattere */
+/* la terza parola dice la categoria: quattro per ognuna, scelte sul suo carattere.
+   v202 · poi altre dodici, quattro per ogni livello del Foot Roller (1, 2, 3):
+   col Foot Roller spento il nome e' quello di sempre; con un livello la terza
+   parola viene dal suo gruppo e cambiano tutte e tre le parole */
 const NOME_C = {
-  P01:['Balance','Harmony','Equilibrium','Wholeness'],      /* Health Mode: completo ed equilibrato */
-  P02:['Grace','Elegance','Radiance','Allure'],             /* Queen Bodycare */
-  P03:['Uplift','Lightness','Freedom','Poise'],             /* Shoulder Care */
-  P04:['Release','Unwinding','Restoration','Alignment'],    /* Back Relieve */
-  P05:['Contour','Sculpt','Core','Curve'],                  /* Buttock & Waist */
-  P06:['Stretch','Unfolding','Expansion','Suppleness'],     /* Muscle Relax: l'allungamento */
-  P07:['Remedy','Mending','Revival','Recovery'],            /* Soreness Improvement */
-  P08:['Stride','Footstep','Wanderer','Pathway'],           /* Leg & Foot Relief */
-  P09:['Crest','Ascent','Pinnacle','Apex'],                 /* Upper Body */
-  P10:['Roots','Grounding','Foundation','Anchor'],          /* Lower Body */
-  P11:['Meridian','Lotus','Bamboo','Zen'],                  /* TCM Massage */
-  P12:['Siam','Orchid','Temple','Monsoon'],                 /* Thai SPA */
-  P13:['Escape','Respite','Downtime','Reset'],              /* White-collar */
-  P14:['Signature','Masterpiece','Heritage','Legacy'],      /* Master Classic */
-  P15:['Awakening','Spark','Vigor','Zest'],                 /* Fresh Morning */
-  P16:['Interlude','Recharge','Breather','Siesta'],         /* Lunch Break */
-  P17:['Hammock','Cradle','Sway','Swing'],                  /* Shake Sleeping: il dondolio */
-  P18:['Slumber','Nocturne','Lullaby','Dreamland'],         /* Sleep Aid at Night */
-  P19:['Clarity','Focus','Composure','Mastery'],            /* CEO Fitness */
-  P20:['Journey','Voyage','Odyssey','Milestone'],           /* Long-term Driving */
-  P21:['Cooldown','Rebound','Refuel','Triumph'],            /* Exercise Recovery */
-  P22:['Caress','Whisper','Embrace','Comfort'],             /* Gently Rub Soothing */
-  P23:['Breath','Cushion','Billow','Zephyr'],               /* Airbag Massage: solo aria */
-  P24:['Bespoke','Atelier','Couture','Tailormade']};        /* Customised */
+  P01:['Balance','Harmony','Equilibrium','Wholeness',
+       /* Foot Roller 1 */ 'Vitality','Wellbeing','Symmetry','Centering',
+       /* 2 */ 'Unity','Synergy','Steadiness','Integrity',
+       /* 3 */ 'Fullness','Concord','Accord','Totality'],      /* Health Mode: completo ed equilibrato */
+  P02:['Grace','Elegance','Radiance','Allure',
+       /* Foot Roller 1 */ 'Splendor','Charm','Glamour','Finesse',
+       /* 2 */ 'Majesty','Glow','Silhouette','Sheen',
+       /* 3 */ 'Luster','Regalia','Diadem','Serenade'],             /* Queen Bodycare */
+  P03:['Uplift','Lightness','Freedom','Poise',
+       /* Foot Roller 1 */ 'Ease','Buoyancy','Liberty','Lift',
+       /* 2 */ 'Airiness','Openness','Relief','Levity',
+       /* 3 */ 'Unlocking','Loosening','Elevation','Soaring'],             /* Shoulder Care */
+  P04:['Release','Unwinding','Restoration','Alignment',
+       /* Foot Roller 1 */ 'Decompression','Renewal','Realignment','Easing',
+       /* 2 */ 'Uncoiling','Posture','Untangling','Relaxation',
+       /* 3 */ 'Steadfast','Backbone','Stillpoint','Mainstay'],    /* Back Relieve */
+  P05:['Contour','Sculpt','Core','Curve',
+       /* Foot Roller 1 */ 'Shape','Form','Profile','Figure',
+       /* 2 */ 'Tone','Outline','Chisel','Hourglass',
+       /* 3 */ 'Waistline','Carve','Arch','Definition'],                  /* Buttock & Waist */
+  P06:['Stretch','Unfolding','Expansion','Suppleness',
+       /* Foot Roller 1 */ 'Elongation','Flexibility','Reach','Spread',
+       /* 2 */ 'Limberness','Extension','Pliancy','Elasticity',
+       /* 3 */ 'Unfurling','Lengthening','Yielding','Fluidity'],     /* Muscle Relax: l'allungamento */
+  P07:['Remedy','Mending','Revival','Recovery',
+       /* Foot Roller 1 */ 'Healing','Solace','Rejuvenation','Repair',
+       /* 2 */ 'Recuperation','Balm','Salve','Tonic',
+       /* 3 */ 'Cure','Resilience','Regeneration','Aftercare'],            /* Soreness Improvement */
+  P08:['Stride','Footstep','Wanderer','Pathway',
+       /* Foot Roller 1 */ 'Gait','Step','Walk','Trek',
+       /* 2 */ 'Roam','Rambler','Footpath','March',
+       /* 3 */ 'Saunter','Stroll','Pace','Hike'],           /* Leg & Foot Relief */
+  P09:['Crest','Ascent','Pinnacle','Apex',
+       /* Foot Roller 1 */ 'Peak','Height','Altitude','Vertex',
+       /* 2 */ 'Crown','Overlook','Highland','Skyline',
+       /* 3 */ 'Lookout','Spire','Climb','Belvedere'],                 /* Upper Body */
+  P10:['Roots','Grounding','Foundation','Anchor',
+       /* Foot Roller 1 */ 'Bedrock','Footing','Base','Earth',
+       /* 2 */ 'Soil','Cornerstone','Ballast','Taproot',
+       /* 3 */ 'Groundwork','Stability','Underpinning','Terra'],          /* Lower Body */
+  P11:['Meridian','Lotus','Bamboo','Zen',
+       /* Foot Roller 1 */ 'Qi','Yin','Yang','Tao',
+       /* 2 */ 'Pagoda','Ginseng','Acupoint','Dragon',
+       /* 3 */ 'Crane','Tea','Koi','Plum'],                  /* TCM Massage */
+  P12:['Siam','Orchid','Temple','Monsoon',
+       /* Foot Roller 1 */ 'Lemongrass','Frangipani','Bangkok','Elephant',
+       /* 2 */ 'Mango','Coconut','Teak','Tamarind',
+       /* 3 */ 'Sabai','Lanna','Ayutthaya','Galangal'],                 /* Thai SPA */
+  P13:['Escape','Respite','Downtime','Reset',
+       /* Foot Roller 1 */ 'Pause','Unplug','Breakaway','Timeout',
+       /* 2 */ 'Retreat','Getaway','Recess','Offline',
+       /* 3 */ 'Hiatus','Sabbatical','Leisure','Detach'],              /* White-collar */
+  P14:['Signature','Masterpiece','Heritage','Legacy',
+       /* Foot Roller 1 */ 'Tradition','Classic','Craft','Artistry',
+       /* 2 */ 'Opus','Hallmark','Virtuoso','Maestro',
+       /* 3 */ 'Emblem','Pedigree','Canon','Prestige'],      /* Master Classic */
+  P15:['Awakening','Spark','Vigor','Zest',
+       /* Foot Roller 1 */ 'Energy','Daybreak','Freshness','Pulse',
+       /* 2 */ 'Verve','Brio','Sparkle','Liveliness',
+       /* 3 */ 'Gusto','Momentum','Ignition','Dynamo'],                 /* Fresh Morning */
+  P16:['Interlude','Recharge','Breather','Siesta',
+       /* Foot Roller 1 */ 'Nap','Doze','Catnap','Rest',
+       /* 2 */ 'Lull','Snooze','Repose','Noontide',
+       /* 3 */ 'Afternoon','Halftime','Intermission','Refresh'],         /* Lunch Break */
+  P17:['Hammock','Cradle','Sway','Swing',
+       /* Foot Roller 1 */ 'Rocking','Lilt','Glide','Drift',
+       /* 2 */ 'Float','Rocker','Seesaw','Pendulum',
+       /* 3 */ 'Undulation','Bassinet','Waver','Oscillation'],                  /* Shake Sleeping: il dondolio */
+  P18:['Slumber','Nocturne','Lullaby','Dreamland',
+       /* Foot Roller 1 */ 'Reverie','Twilight','Moonbeam','Nightfall',
+       /* 2 */ 'Dreamscape','Hush','Sandman','Somnus',
+       /* 3 */ 'Nightcap','Pillow','Stargaze','Eventide'],         /* Sleep Aid at Night */
+  P19:['Clarity','Focus','Composure','Mastery',
+       /* Foot Roller 1 */ 'Command','Resolve','Vision','Insight',
+       /* 2 */ 'Leadership','Precision','Acumen','Control',
+       /* 3 */ 'Confidence','Ambition','Strategy','Discipline'],            /* CEO Fitness */
+  P20:['Journey','Voyage','Odyssey','Milestone',
+       /* Foot Roller 1 */ 'Roadtrip','Highway','Route','Mileage',
+       /* 2 */ 'Detour','Crossing','Expedition','Passage',
+       /* 3 */ 'Wayfarer','Compass','Travel','Itinerary'],           /* Long-term Driving */
+  P21:['Cooldown','Rebound','Refuel','Triumph',
+       /* Foot Roller 1 */ 'Victory','Finish','Podium','Medal',
+       /* 2 */ 'Laurel','Champion','Afterglow','Replenish',
+       /* 3 */ 'Endurance','Stamina','Comeback','Breakthrough'],            /* Exercise Recovery */
+  P22:['Caress','Whisper','Embrace','Comfort',
+       /* Foot Roller 1 */ 'Tenderness','Softness','Touch','Hug',
+       /* 2 */ 'Cuddle','Warmth','Kindness','Gentleness',
+       /* 3 */ 'Cocoon','Nestle','Sweetness','Murmur'],             /* Gently Rub Soothing */
+  P23:['Breath','Cushion','Billow','Zephyr',
+       /* Foot Roller 1 */ 'Airflow','Gust','Puff','Bubble',
+       /* 2 */ 'Cloudlet','Draft','Sigh','Exhale',
+       /* 3 */ 'Inhale','Balloon','Updraft','Gale'],               /* Airbag Massage: solo aria */
+  P24:['Bespoke','Atelier','Couture','Tailormade',
+       /* Foot Roller 1 */ 'Custom','Personal','Handcrafted','Monogram',
+       /* 2 */ 'Tailor','Unique','Exclusive','Original',
+       /* 3 */ 'Blueprint','Fitting','Commission','Curated']};        /* Customised */
 const NOME_PROG = Object.keys(NOME_C);
 const ZONE_ARIA = ['spalle','braccia','vita','gambe'];
 const NOME_TOT = 7 * 7 * 32 * 18;   /* 28.224 = 84 · 84 · 4 */
 const nomeScarto = prog => (NOME_PROG.indexOf(prog) * 2357) % NOME_TOT;
+/* v202 · ogni livello del Foot Roller sposta il mescolamento: cambiano tutte e tre le parole */
+const PIEDI_SCARTO = 9001;
+const livPiedi = (prog, piedi) => prog === 'P23' ? 0 : Math.max(0, Math.min(3, piedi | 0));
 /* il mescolamento: una permutazione fissa dei 28.224 numeri, e la sua inversa */
 let NOME_MIX = null, NOME_DEMIX = null;
 function nomeMix(){
@@ -675,7 +754,7 @@ function statoZona(n){ return n === 0 ? null : n === 1 ? ['tutto'] : ZONE_ARIA.f
    variante (dalla v175, facoltativa): nelle sedute coi rulli prende il posto
    delle zone (0-17); nella solo aria (P23) quello della 4D (0-6). Senza
    variante il nome e' quello di sempre: i nomi gia' dati non cambiano */
-function nomeProtocollo(prog, S, zone, variante){
+function nomeProtocollo(prog, S, zone, variante, piedi){
   const C = NOME_C[prog]; if(!C) return '';
   S = S || {};
   const v7 = x => lim(Math.round(+x || 0), 0, 6);
@@ -685,10 +764,11 @@ function nomeProtocollo(prog, S, zone, variante){
   [S.ioni, S.calore, S.zerog, S.polpacci, S.plantari].forEach(b => { k = k * 2 + (b ? 1 : 0); });
   k = k * 18 + (!p23 && conV ? mod(variante, VAR_N) : zonaStato(zone));
   nomeMix();
-  let x = NOME_MIX[(k + nomeScarto(prog)) % NOME_TOT];
+  const L = livPiedi(prog, piedi);
+  let x = NOME_MIX[(k + nomeScarto(prog) + L * PIEDI_SCARTO) % NOME_TOT];
   const c = x % 4; x = (x - c) / 4;
   const a = x % 84;
-  return NOME_A[a] + ' ' + NOME_B[(x - a) / 84] + ' ' + C[c];
+  return NOME_A[a] + ' ' + NOME_B[(x - a) / 84] + ' ' + C[L * 4 + c];
 }
 /* dal nome ai parametri: le maiuscole, le virgolette e i trattini non contano */
 function daNome(testo){
@@ -699,9 +779,10 @@ function daNome(testo){
   const a = trova(NOME_A, p[0]), b = trova(NOME_B, p[1]);
   const prog = NOME_PROG.find(pg => trova(NOME_C[pg], p[2]) >= 0);
   if(a < 0 || b < 0 || !prog) return null;
-  const x = (b * 84 + a) * 4 + trova(NOME_C[prog], p[2]);
+  const ci = trova(NOME_C[prog], p[2]), L = Math.floor(ci / 4);
+  const x = (b * 84 + a) * 4 + ci % 4;
   nomeMix();
-  let k = (NOME_DEMIX[x] - nomeScarto(prog) + NOME_TOT) % NOME_TOT;
+  let k = ((NOME_DEMIX[x] - nomeScarto(prog) - L * PIEDI_SCARTO) % NOME_TOT + 2 * NOME_TOT) % NOME_TOT;
   const z = k % 18; k = (k - z) / 18;
   const bit = []; for(let i = 0; i < 5; i++){ bit.unshift(k % 2); k = (k - k % 2) / 2; }
   const A = k % 7, d = (k - A) / 7;
@@ -709,8 +790,8 @@ function daNome(testo){
   /* dalla v175 lo spazio delle zone, nelle sedute coi rulli, e' la variante
      (anche nei nomi di prima: il nome resta identico); nella solo aria la
      variante e' al posto della 4D, che senza rulli e' ferma */
-  if(prog === 'P23'){ S.fourD = 0; const zone = statoZona(z); return {prog, S, zone, variante:d, nome: nomeProtocollo(prog, S, zone, d)}; }
-  return {prog, S, zone:null, variante:z, nome: nomeProtocollo(prog, S, null, z)};
+  if(prog === 'P23'){ S.fourD = 0; const zone = statoZona(z); return {prog, S, zone, variante:d, piedi:0, nome: nomeProtocollo(prog, S, zone, d)}; }
+  return {prog, S, zone:null, variante:z, piedi:L, nome: nomeProtocollo(prog, S, null, z, L)};
 }
 
 G.MOTORE = {motoreZenith, firma, ultimeDa, riattivaDopo, scalaCapsula, idoneitaDa, macroDa, scegliZoneAirbag, ARIA_NOME,

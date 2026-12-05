@@ -2,7 +2,7 @@
    I NOMI DEI PROTOCOLLI, IL QUADRANTE, LE ISTRUZIONI CHIUSE,
    LE SCHEDE DOPPIE E LE SEDUTE RECUPERATE
    · ogni combinazione dei parametri principali ha un nome inglese suo,
-     e dal nome si torna ai parametri: 28.224 nomi per categoria;
+     e dal nome si torna ai parametri: 28.224 nomi per categoria (per 4 livelli del Foot Roller, dalla v202);
    · la proposta mostra il nome in grande, la categoria (il programma del
      touchscreen) sotto, e il quadrante con le funzioni accese e spente;
    · le istruzioni scritte dei passi stanno chiuse, il tasto del timer no;
@@ -42,31 +42,35 @@ module.exports = async function(browser){
     const M = MOTORE, C = M.NOME_C, ZS = [null, ['tutto']], Z = ['spalle','braccia','vita','gambe'];
     for(let m = 0; m < 16; m++) ZS.push(Z.filter((k, i) => m & (1 << i)));
     const visti = new Set(); let n = 0, sbagli = 0;
-    for(const pg of Object.keys(C)) for(let d = 0; d < 7; d++) for(let a = 0; a < 7; a++) for(let b = 0; b < 32; b++) for(const z of ZS){
+    /* v202 · anche i quattro livelli del Foot Roller (non nella solo aria, che non ha rulli) */
+    for(const pg of Object.keys(C)) for(let L = 0; L < (pg === 'P23' ? 1 : 4); L++) for(let d = 0; d < 7; d++) for(let a = 0; a < 7; a++) for(let b = 0; b < 32; b++) for(const z of ZS){
       const S = {fourD:d, airbag:a, ioni:!!(b & 16), calore:!!(b & 8), zerog:!!(b & 4), polpacci:(b & 2) ? 1 : 0, plantari:b & 1};
-      const nm = M.nomeProtocollo(pg, S, z); n++; visti.add(nm);
+      const nm = M.nomeProtocollo(pg, S, z, undefined, L); n++; visti.add(nm);
       /* dalla v175: nelle sedute coi rulli lo spazio delle zone e' la variante,
          nella solo aria la variante sta al posto della 4D; il nome torna identico */
       const r = M.daNome(nm), p23 = pg === 'P23';
-      if(!r || r.prog !== pg || r.nome !== nm || r.S.airbag !== a
+      if(!r || r.prog !== pg || r.nome !== nm || r.S.airbag !== a || (r.piedi | 0) !== L
         || (p23 ? r.S.fourD !== 0 || r.variante !== d || JSON.stringify(r.zone) !== JSON.stringify(z)
                 : r.S.fourD !== d || r.zone !== null || r.variante !== M.zonaStato(z))) sbagli++;
     }
     const base = {fourD:1, airbag:1, ioni:false, calore:true, zerog:true, polpacci:1, plantari:1};
     const uno = M.nomeProtocollo('P22', base, null);
     const variati = [{fourD:2}, {airbag:2}, {ioni:true}, {calore:false}, {zerog:false}, {polpacci:0}, {plantari:0}]
-      .map(v => M.nomeProtocollo('P22', Object.assign({}, base, v), null)).concat([M.nomeProtocollo('P22', base, ['tutto']), M.nomeProtocollo('P22', base, ['spalle','vita','gambe'])]);
+      .map(v => M.nomeProtocollo('P22', Object.assign({}, base, v), null)).concat([M.nomeProtocollo('P22', base, ['tutto']), M.nomeProtocollo('P22', base, ['spalle','vita','gambe'])])
+      .concat([1, 2, 3].map(L => M.nomeProtocollo('P22', base, null, undefined, L)));
+    /* con il Foot Roller a livello 2 le tre parole cambiano tutte */
+    const due = M.nomeProtocollo('P22', base, null, undefined, 2).split(' '), zero = M.nomeProtocollo('P22', base, null).split(' ');
     const parole = M.NOME_A.concat(M.NOME_B, Object.values(C).flat());
-    return {n, distinti: visti.size, sbagli, uno, ancora: M.nomeProtocollo('P22', Object.assign({}, base), null), variati,
+    return {n, distinti: visti.size, sbagli, uno, tutteDiverse: due.every((w, i) => w !== zero[i]), ancora: M.nomeProtocollo('P22', Object.assign({}, base), null), variati,
       inglese: parole.every(w => /^[A-Z][a-z]+$/.test(w)), parole: parole.length, paroleDistinte: new Set(parole).size,
       categoria: C.P22, scritto: M.daNome('  “' + uno.toLowerCase().replace(/ /g, '-') + '” ')};
   });
-  tac.t('24 categorie × 28.224 combinazioni = 677.376 nomi, tutti diversi, e dal nome si torna sempre ai parametri e alla variante',
-    nomi.n === 677376 && nomi.distinti === 677376 && nomi.sbagli === 0, JSON.stringify({n:nomi.n, distinti:nomi.distinti, sbagli:nomi.sbagli}));
-  tac.t('gli stessi parametri danno sempre lo stesso nome; cambiandone uno solo (4D, airbag, ioni, calore, zero gravity, rulli, zone) il nome cambia',
-    nomi.uno === nomi.ancora && nomi.variati.every(v => v !== nomi.uno) && new Set(nomi.variati).size === nomi.variati.length, JSON.stringify(nomi.variati));
-  tac.t('i nomi sono tre parole inglesi, l\'ultima della sua categoria (264 parole, nessuna ripetuta)',
-    nomi.inglese && nomi.parole === 264 && nomi.paroleDistinte === 264 && nomi.categoria.indexOf(nomi.uno.split(' ')[2]) >= 0, nomi.uno);
+  tac.t('v202 · 23 categorie × 28.224 × 4 livelli del Foot Roller + la solo aria = 2.624.832 nomi, tutti diversi, e dal nome si torna sempre ai parametri, alla variante e al livello',
+    nomi.n === 2624832 && nomi.distinti === 2624832 && nomi.sbagli === 0, JSON.stringify({n:nomi.n, distinti:nomi.distinti, sbagli:nomi.sbagli}));
+  tac.t('gli stessi parametri danno sempre lo stesso nome; cambiandone uno solo (4D, airbag, ioni, calore, zero gravity, rulli, zone, livello del Foot Roller) il nome cambia',
+    nomi.uno === nomi.ancora && nomi.variati.every(v => v !== nomi.uno) && new Set(nomi.variati).size === nomi.variati.length && nomi.tutteDiverse, JSON.stringify(nomi.variati));
+  tac.t('i nomi sono tre parole inglesi, l\'ultima della sua categoria (552 parole: 84 + 84 + 16 per categoria, nessuna ripetuta)',
+    nomi.inglese && nomi.parole === 552 && nomi.paroleDistinte === 552 && nomi.categoria.indexOf(nomi.uno.split(' ')[2]) >= 0, nomi.uno);
   tac.t('il nome si riconosce anche scritto in minuscolo, con trattini e virgolette', !!nomi.scritto && nomi.scritto.nome === nomi.uno, JSON.stringify(nomi.scritto));
 
   /* 2 · la proposta: il nome, la categoria, il quadrante, le istruzioni chiuse */
@@ -188,7 +192,9 @@ module.exports = async function(browser){
     const u = DB.sessions[DB.sessions.length - 1];
     out.rif = {up: u.manualRef && u.manualRef.tkey, upDa: u.manualRef && u.manualRef.da, dnPiedi: u.piedi,
       piano: pianoSeduta({S:u.settings, manualRef:u.manualRef, manualBasso:u.manualBasso, fam:u.fam, prog:u.prog}).eventi.map(e => e.id + ':' + e.a).join(',')};
-    out.manoSalvata = {nome: u.nome, zCode: u.zCode, aria: u.aria, spente: u.spente, timer: u.settings.timer, foot: u.settings.plantari};
+    /* v202 · col Foot Roller a livello 2 il nome salvato e' quello del livello 2 */
+    out.manoSalvata = {nome: u.nome, zCode: u.zCode, aria: u.aria, spente: u.spente, timer: u.settings.timer, foot: u.settings.plantari,
+      attesoPiedi: MOTORE.nomeProtocollo('P08', Sm, null, MOTORE.varianteNome('P08', undefined, ['braccia']), 2)};
     /* nel futuro no */
     apriRecupera('c1'); document.getElementById('rc_cod').value = 'Z1·P22·D1A1CG'; rcAggiorna();
     const domani = new Date(Date.now() + 2 * 864e5);
@@ -215,7 +221,7 @@ module.exports = async function(browser){
   tac.t('una seduta nel futuro non si recupera', rec.futuro);
   tac.t('a mano, scegliendo Z, P, D, A, I, C, G, extra e airbag spenti, esce lo stesso nome del motore e si salva col segno ⊘',
     rec.manoVuoto && rec.mano.ok && rec.mano.prev.indexOf(rec.mano.atteso) >= 0 && /⊘ braccia/.test(rec.mano.prev) && rec.mano.spenta === 'Braccia' && rec.mano.leg === 9 + 24
-      && rec.manoSalvata.nome === rec.mano.atteso && rec.manoSalvata.zCode === 'Z3·P08·D2A3IG'
+      && rec.manoSalvata.nome === rec.manoSalvata.attesoPiedi && rec.manoSalvata.nome !== rec.mano.atteso && rec.manoSalvata.zCode === 'Z3·P08·D2A3IG'
       && rec.manoSalvata.aria === null && JSON.stringify(rec.manoSalvata.spente) === '["braccia"]' && rec.manoSalvata.timer === 25 && rec.manoSalvata.foot === 1,
     JSON.stringify([rec.mano, rec.manoSalvata]));
   tac.t('le rifiniture caricate a mano si salvano con tecnica, piedi e minuto (v186: qualsiasi minuto, anche l\'ultimo), e il timer le accende a quel minuto',

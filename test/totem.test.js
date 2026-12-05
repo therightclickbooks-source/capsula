@@ -302,7 +302,12 @@ module.exports = async function(browser){
       /* v202 · e senza nessuna rifiniture: si regola lo stesso */
       rtRif('up', 'on'); rtRif('dn', 'on');
       const senza = {alta: !!currentProt.manualRef, bassa: !!currentProt.manualBasso};
+      const nomePrima = nomeProt(currentProt);
       document.querySelector('#regola .rcfoot [data-anc="piedi-2"]').click();
+      /* v202 · il livello cambia il nome, e la modifica si vede (giallo) */
+      senza.nomeCambiato = nomeProt(currentProt) !== nomePrima;
+      senza.giallo = document.querySelector('#regola .rcfoot').classList.contains('cambiato') && !!document.querySelector('#regola .rcfoot .opt.on.mod');
+      senza.nelleModifiche = differenze(currentProt).some(d => /Foot Roller .*livello 2/.test(d));
       senza.livello = currentProt.piedi; senza.acceso = currentProt.S.plantari > 0;
       senza.quadrante = [...document.querySelectorAll('.quad .qd-s')].map(x => x.textContent).find(x => /Foot Roller/.test(x)) || '';
       return {up: righe.up, dn: righe.dn, fuoriDallaBassa: conRif.fuoriDallaBassa, livello: conRif.livello, senza}; });
@@ -310,6 +315,8 @@ module.exports = async function(browser){
     tac.t('l\'intensità del Foot Roller sta in una sezione a parte e si regola da lì', r.fuoriDallaBassa && r.livello === 3, JSON.stringify(r));
     tac.t('v202 · senza nessuna rifinitura l\'intensità del Foot Roller si regola lo stesso, e il quadrante la mostra',
       !r.senza.alta && !r.senza.bassa && r.senza.livello === 2 && r.senza.acceso && /LIVELLO 2/.test(r.senza.quadrante), JSON.stringify(r.senza));
+    tac.t('v202 · cambiando il livello del Foot Roller cambia il nome, e la modifica si vede in giallo tratteggiato e tra i ritocchi',
+      r.senza.nomeCambiato && r.senza.giallo && r.senza.nelleModifiche, JSON.stringify(r.senza));
     await ctx.close(); }
 
   /* 14 · v202 · la firma sul totem: a schermo intero la pagina e' ingrandita
