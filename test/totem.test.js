@@ -335,6 +335,122 @@ module.exports = async function(browser){
     tac.t('sul totem a schermo intero (pagina ingrandita) la firma resta sotto il dito', ink.sottoIlDito > 0 && ink.lontano === 0, JSON.stringify(ink));
     await ctx.close(); }
 
+  /* 15 · v204 · il doppio tocco al check-in: due tocchi su «Più dolce» e il
+     secondo finiva su «Solo aria», che sta nello stesso punto della domanda
+     dopo; essendo l'ultima, il check-in si chiudeva da solo in solo aria */
+  { const misura = {width:1080, height:1920};
+    const ctx = await browser.newContext({viewport:misura, screen:misura, isMobile:true, hasTouch:true, deviceScaleFactor:1});
+    const p = await ctx.newPage();
+    p.on('pageerror', e => errori.push(e.message));
+    await p.addInitScript(d => { try{ if(!localStorage.getItem('zfl_app_v1')) localStorage.setItem('zfl_app_v1', JSON.stringify(d)); }catch(e){} }, archivio(true));
+    await p.goto(VETRINA); await p.waitForTimeout(900);
+    await p.evaluate(() => { startCheck(); D.nome = 'Eliana'; D.cogn = 'Prova'; D.clienteId = 'c1'; passoAvanti();
+      Object.assign(D, {activity:'riposo', giornata:'tranquilla', zones:['gambe','piedi'], goal:'drenaggio', mood:'stanco'});
+      PASSO = passi().findIndex(x => x.k === 'pressione'); disegnaPasso(); });
+    await p.waitForTimeout(1200);
+    const centro = async sel => { const b = await p.locator(sel).first().boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+    const [x, y] = await centro('#fcorpo .opt[data-v="dolce"]');
+    await p.touchscreen.tap(x, y); await p.waitForTimeout(1000); await p.touchscreen.tap(x, y);
+    await p.waitForTimeout(1300);
+    const doppio = await p.evaluate(() => ({scena:SCENE, passo: SCENE === 'form' ? passi()[PASSO].k : '', pressione:D.pressione, aria:D.aria}));
+    tac.t('v204 · due tocchi su «Più dolce»: il secondo non sceglie «Solo aria» e il check-in non si chiude da solo',
+      doppio.scena === 'form' && doppio.passo === 'aria' && doppio.pressione === 'dolce' && doppio.aria === 'completo', JSON.stringify(doppio));
+    /* toccata davvero, «Solo aria» si vede scelta, e si chiude solo con «✓ Ho finito» */
+    await p.waitForTimeout(600);
+    const [ax, ay] = await centro('#fcorpo .opt[data-v="soloaria"]');
+    await p.touchscreen.tap(ax, ay); await p.waitForTimeout(1300);
+    const scelta = await p.evaluate(() => ({scena:SCENE, aria:D.aria, sel: !!document.querySelector('#fcorpo .opt.sel[data-v="soloaria"]'), tasto: document.getElementById('fnext').textContent}));
+    const [fx, fy] = await centro('#fnext');
+    await p.touchscreen.tap(fx, fy); await p.waitForTimeout(1200);
+    const fine = await p.evaluate(() => { const db = JSON.parse(localStorage.getItem('zfl_app_v1')); return {scena:SCENE, aria: (db.checkins[0] || {quiz:{}}).quiz.aria, n: db.checkins.length}; });
+    tac.t('v204 · all\'ultima domanda la scelta si vede e il check-in si chiude solo con «✓ Ho finito»',
+      scelta.scena === 'form' && scelta.aria === 'soloaria' && scelta.sel && /Ho finito/.test(scelta.tasto) && fine.scena === 'done' && fine.aria === 'soloaria' && fine.n === 1,
+      JSON.stringify({scelta, fine}));
+    /* nel gestionale il biglietto lo dice prima di aprirlo */
+    await p.goto(GESTIONALE);
+    await p.waitForSelector('.cwrow .cw-d', {timeout:8000}).catch(() => {});
+    const riga = await p.evaluate(() => (document.querySelector('.cwrow .cw-d') || {}).textContent || '');
+    tac.t('v204 · nel gestionale il check-in in attesa dice «💨 Solo aria» prima di aprirlo', /💨 Solo aria/.test(riga), riga);
+    await ctx.close(); }
+
+  /* 16 · v204 · nel pannello Regola la famiglia Z segue il programma P */
+  { const {ctx, p} = await apri(browser, {width:1080, height:1920}, true);
+    p.on('pageerror', e => errori.push(e.message));
+    const r = await p.evaluate(() => {
+      quizState = {clientId:'c1', activity:'riposo', giornata:'tranquilla', goal:'drenaggio', zones:['gambe','piedi'], mood:'stanco', pressione:'media', prefSoloAria:false};
+      NAV = [{name:'home'}]; VIEW = {name:'proposal', ptab:'regola'}; render();
+      const prima = {prog:currentProt.prog, fam:currentProt.fam};
+      const altro = FAM_DI[prima.prog] === 'Z2' ? 'P17' : 'P07';
+      rtSet('prog', altro);
+      const dopo = {prog:currentProt.prog, fam:currentProt.fam, atteso:FAM_DI[altro],
+        zAcceso: (document.querySelector('#regola .rcfam .rcch.on b') || {}).textContent || ''};
+      rtSet('prog', prima.prog);
+      const ritorno = {prog:currentProt.prog, fam:currentProt.fam, modifiche: differenze(currentProt)};
+      return {prima, dopo, ritorno}; });
+    tac.t('v204 · toccando un altro programma la famiglia Z cambia con lui (e si accende nel pannello)',
+      r.dopo.fam === r.dopo.atteso && r.dopo.fam !== r.prima.fam && r.dopo.zAcceso === r.dopo.atteso, JSON.stringify(r));
+    tac.t('v204 · tornando al programma della proposta torna anche la sua Z, senza modifiche segnate',
+      r.ritorno.prog === r.prima.prog && r.ritorno.fam === r.prima.fam && !r.ritorno.modifiche.length, JSON.stringify(r.ritorno));
+    /* e al contrario: toccando una Z il programma diventa uno suo */
+    const z = await p.evaluate(() => {
+      const prima = {prog:currentProt.prog, fam:currentProt.fam};
+      const altra = prima.fam === 'Z6' ? 'Z5' : 'Z6';
+      rtSet('fam', altra);
+      const dopo = {prog:currentProt.prog, fam:currentProt.fam, atteso:PROG_DI_FAM[altra], pAcceso: ((document.querySelector('#regola .rcprog .rcch.on b') || {}).textContent || '')};
+      rtSet('fam', prima.fam);
+      return {prima, dopo, ritorno:{prog:currentProt.prog, fam:currentProt.fam}}; });
+    tac.t('v204 · toccando una famiglia Z il programma diventa quello della famiglia, e ritoccando la Z della proposta torna il suo P',
+      z.dopo.prog === z.dopo.atteso && z.dopo.pAcceso === z.dopo.atteso
+      && z.ritorno.prog === z.prima.prog && z.ritorno.fam === z.prima.fam, JSON.stringify(z));
+    /* massaggio completo o solo airbag: la 4D a 0 e' solo airbag */
+    const t = await p.evaluate(() => {
+      const st = () => ({prog:currentProt.prog, D:currentProt.S.fourD, leg:currentProt.S.polpacci | 0, foot:currentProt.S.plantari | 0, aria:!!currentProt.soloAria,
+        on:((document.querySelector('#regola .rp-tp.on b') || {}).textContent || ''), era:((document.querySelector('#regola .rp-tp.era b') || {}).textContent || ''),
+        testa:((document.querySelector('.ps-tipo .ps-v') || {}).textContent || '')});
+      const o = {prima: st()};
+      rtSet('D', 0); o.d0 = st();
+      rtSet('leg'); o.leg = st();
+      rtSet('D', 3); o.d3 = st();
+      document.querySelector('#regola .rp-tp.aria').click(); o.tastoAria = st();
+      document.querySelector('#regola .rp-tp.completo').click(); o.tastoCompleto = st();
+      rtSet('prog', 'P23'); o.p23 = st(); rtSet('prog', o.prima.prog); o.torna = st();
+      o.modifiche = differenze(currentProt);
+      return o; });
+    tac.t('v204 · portando la 4D a 0 il massaggio diventa «Solo airbag» (P23, rulli fermi) e il completo resta segnato «era»',
+      t.prima.on === 'Massaggio completo' && t.d0.prog === 'P23' && t.d0.D === 0 && !t.d0.leg && !t.d0.foot && t.d0.aria
+      && t.d0.on === 'Solo airbag' && t.d0.era === 'Massaggio completo' && /Solo aria/.test(t.d0.testa) && t.leg.leg === 0, JSON.stringify(t));
+    tac.t('v204 · alzando la 4D, o col tasto «Massaggio completo», torna il programma della proposta coi rulli',
+      t.d3.prog === t.prima.prog && t.d3.D === 3 && t.d3.leg === t.prima.leg && t.d3.on === 'Massaggio completo'
+      && t.tastoAria.prog === 'P23' && t.tastoCompleto.prog === t.prima.prog && t.tastoCompleto.D === t.prima.D
+      && t.p23.prog === 'P23' && t.torna.prog === t.prima.prog && !t.modifiche.length, JSON.stringify(t));
+    await ctx.close(); }
+
+  /* 17 · v204 · la vetrina conosce tutti e 24 i programmi: senza P06 e P20
+     il check-in andava in errore e restava fermo sull'ultima domanda */
+  { const misura = {width:1080, height:1920};
+    const g = await (async () => { const {ctx, p} = await apri(browser, misura, true);
+      const o = await p.evaluate(() => ({prog: Object.fromEntries(Object.keys(PROGRAMS).map(k => [k, PROGRAMS[k].o])), fam: Object.keys(ZFAM)}));
+      await ctx.close(); return o; })();
+    const ctx = await browser.newContext({viewport:misura, screen:misura, isMobile:true, hasTouch:true, deviceScaleFactor:1});
+    const p = await ctx.newPage();
+    p.on('pageerror', e => errori.push(e.message));
+    await p.addInitScript(d => { try{ if(!localStorage.getItem('zfl_app_v1')) localStorage.setItem('zfl_app_v1', JSON.stringify(d)); }catch(e){} }, archivio(true));
+    await p.goto(VETRINA); await p.waitForTimeout(900);
+    const v = await p.evaluate(() => ({prog: Object.fromEntries(Object.keys(PROGRAMMI).map(k => [k, PROGRAMMI[k].o])), fam: Object.keys(FAMIGLIE)}));
+    const diversi = Object.keys(g.prog).filter(k => v.prog[k] !== g.prog[k]);
+    tac.t('v204 · la vetrina ha tutti e 24 i programmi, con gli stessi nomi del gestionale, e tutte le famiglie',
+      Object.keys(g.prog).length === 24 && !diversi.length && g.fam.every(z => v.fam.indexOf(z) >= 0), 'diversi: ' + diversi.join(', ') + ' · famiglie: ' + v.fam.join(','));
+    const casi = await p.evaluate(() => [['fisico', 'recupero'], ['guida', 'sollievo']].map(([gi, goal]) => {
+      startCheck(); D.nome = 'Eliana'; D.cogn = 'Prova'; D.clienteId = 'c1'; passoAvanti();
+      Object.assign(D, {activity:'riposo', giornata:gi, zones:['gambe','piedi'], goal, mood:'stanco', pressione:'abituale', aria:'completo'});
+      PASSO = passi().length - 1; disegnaPasso();
+      let errore = '';
+      try{ passoAvanti(); }catch(e){ errore = e.message; }
+      return {gi, scena:SCENE, cat:(document.getElementById('dcat') || {}).textContent || '', errore}; }));
+    tac.t('v204 · «lavoro fisico» (P06) e «ore alla guida» (P20) col massaggio completo: il check-in si chiude e mostra il protocollo',
+      casi.every(c => c.scena === 'done' && !c.errore) && /Muscle Relax Mode|Exercise recovery/.test(casi[0].cat), JSON.stringify(casi));
+    await ctx.close(); }
+
   tac.t('nessun errore di pagina', !errori.length, errori.join(' | '));
   return tac;
 };
