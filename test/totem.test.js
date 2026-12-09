@@ -342,8 +342,12 @@ module.exports = async function(browser){
     const ctx = await browser.newContext({viewport:misura, screen:misura, isMobile:true, hasTouch:true, deviceScaleFactor:1});
     const p = await ctx.newPage();
     p.on('pageerror', e => errori.push(e.message));
-    await p.addInitScript(d => { try{ if(!localStorage.getItem('zfl_app_v1')) localStorage.setItem('zfl_app_v1', JSON.stringify(d)); }catch(e){} }, archivio(true));
-    await p.goto(VETRINA); await p.waitForTimeout(900);
+    /* l'archivio si scrive una volta sola, non a ogni pagina: passando al
+       gestionale uno script di partenza poteva non vedere ancora il
+       biglietto appena scritto, e rimettere l'archivio vuoto */
+    await p.goto(VETRINA);
+    await p.evaluate(d => localStorage.setItem('zfl_app_v1', JSON.stringify(d)), archivio(true));
+    await p.reload(); await p.waitForTimeout(900);
     await p.evaluate(() => { startCheck(); D.nome = 'Eliana'; D.cogn = 'Prova'; D.clienteId = 'c1'; passoAvanti();
       Object.assign(D, {activity:'riposo', giornata:'tranquilla', zones:['gambe','piedi'], goal:'drenaggio', mood:'stanco'});
       PASSO = passi().findIndex(x => x.k === 'pressione'); disegnaPasso(); });
@@ -402,26 +406,35 @@ module.exports = async function(browser){
     tac.t('v204 · toccando una famiglia Z il programma diventa quello della famiglia, e ritoccando la Z della proposta torna il suo P',
       z.dopo.prog === z.dopo.atteso && z.dopo.pAcceso === z.dopo.atteso
       && z.ritorno.prog === z.prima.prog && z.ritorno.fam === z.prima.fam, JSON.stringify(z));
-    /* massaggio completo o solo airbag: la 4D a 0 e' solo airbag */
+    /* massaggio completo o solo airbag: il solo airbag si sceglie col suo
+       tasto; v205 · la 4D a 0 non cambia il programma */
     const t = await p.evaluate(() => {
       const st = () => ({prog:currentProt.prog, D:currentProt.S.fourD, leg:currentProt.S.polpacci | 0, foot:currentProt.S.plantari | 0, aria:!!currentProt.soloAria,
         on:((document.querySelector('#regola .rp-tp.on b') || {}).textContent || ''), era:((document.querySelector('#regola .rp-tp.era b') || {}).textContent || ''),
-        testa:((document.querySelector('.ps-tipo .ps-v') || {}).textContent || '')});
+        testa:((document.querySelector('.ps-tipo .ps-v') || {}).textContent || ''),
+        dFermo: !!document.querySelector('#regola .rp-dial.fermo[data-anc="D"]'), nome: nomeProt(currentProt)});
       const o = {prima: st()};
       rtSet('D', 0); o.d0 = st();
+      /* il nome cambia con la 4D a 0, e rileggendolo torna lo stesso programma con la 4D a 0 */
+      const r = MOTORE.daNome(o.d0.nome); o.riletto = r ? {prog:r.prog, D:r.S.fourD} : null;
+      rtSet('D', o.prima.D); o.dTorna = st();
+      document.querySelector('#regola .rp-tp.aria').click(); o.tastoAria = st();
       rtSet('leg'); o.leg = st();
       rtSet('D', 3); o.d3 = st();
-      document.querySelector('#regola .rp-tp.aria').click(); o.tastoAria = st();
       document.querySelector('#regola .rp-tp.completo').click(); o.tastoCompleto = st();
       rtSet('prog', 'P23'); o.p23 = st(); rtSet('prog', o.prima.prog); o.torna = st();
       o.modifiche = differenze(currentProt);
       return o; });
-    tac.t('v204 · portando la 4D a 0 il massaggio diventa «Solo airbag» (P23, rulli fermi) e il completo resta segnato «era»',
-      t.prima.on === 'Massaggio completo' && t.d0.prog === 'P23' && t.d0.D === 0 && !t.d0.leg && !t.d0.foot && t.d0.aria
-      && t.d0.on === 'Solo airbag' && t.d0.era === 'Massaggio completo' && /Solo aria/.test(t.d0.testa) && t.leg.leg === 0, JSON.stringify(t));
-    tac.t('v204 · alzando la 4D, o col tasto «Massaggio completo», torna il programma della proposta coi rulli',
-      t.d3.prog === t.prima.prog && t.d3.D === 3 && t.d3.leg === t.prima.leg && t.d3.on === 'Massaggio completo'
-      && t.tastoAria.prog === 'P23' && t.tastoCompleto.prog === t.prima.prog && t.tastoCompleto.D === t.prima.D
+    tac.t('v205 · a seduta iniziata la 4D a 0 resta nel programma (massaggio completo), e il nome cambia con la 4D a 0',
+      t.prima.on === 'Massaggio completo' && t.d0.prog === t.prima.prog && t.d0.D === 0 && t.d0.leg === t.prima.leg && !t.d0.aria
+      && t.d0.on === 'Massaggio completo' && !t.d0.era && /Completo/.test(t.d0.testa) && t.dTorna.prog === t.prima.prog && t.dTorna.D === t.prima.D
+      && t.d0.nome !== t.prima.nome && t.riletto && t.riletto.prog === t.prima.prog && t.riletto.D === 0, JSON.stringify(t));
+    tac.t('v204 · il tasto «Solo airbag» porta alla P23 coi rulli e la 4D fermi; il completo resta segnato «era»',
+      t.tastoAria.prog === 'P23' && t.tastoAria.D === 0 && !t.tastoAria.leg && !t.tastoAria.foot && t.tastoAria.aria && t.tastoAria.on === 'Solo airbag'
+      && t.tastoAria.era === 'Massaggio completo' && /Solo aria/.test(t.tastoAria.testa) && t.tastoAria.dFermo
+      && t.leg.leg === 0 && t.d3.prog === 'P23' && t.d3.D === 0, JSON.stringify(t));
+    tac.t('v204 · col tasto «Massaggio completo», o con un altro programma, torna il programma della proposta coi rulli',
+      t.tastoCompleto.prog === t.prima.prog && t.tastoCompleto.D === t.prima.D && t.tastoCompleto.leg === t.prima.leg && t.tastoCompleto.on === 'Massaggio completo'
       && t.p23.prog === 'P23' && t.torna.prog === t.prima.prog && !t.modifiche.length, JSON.stringify(t));
     await ctx.close(); }
 
