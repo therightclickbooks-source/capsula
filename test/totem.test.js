@@ -464,6 +464,34 @@ module.exports = async function(browser){
       casi.every(c => c.scena === 'done' && !c.errore) && /Muscle Relax Mode|Exercise recovery/.test(casi[0].cat), JSON.stringify(casi));
     await ctx.close(); }
 
+  /* 18 · v206 · la seduta ripresa dopo un riavvio (la spina staccata): i
+     tocchi del pannello Regola non cambiavano niente */
+  { const misura = {width:1080, height:1920};
+    const ctx = await browser.newContext({viewport:misura, screen:misura, isMobile:true, hasTouch:true, deviceScaleFactor:1});
+    const p = await ctx.newPage();
+    p.on('pageerror', e => errori.push(e.message));
+    await p.goto(GESTIONALE);
+    await p.evaluate(d => localStorage.setItem('zfl_app_v1', JSON.stringify(d)), archivio(true));
+    await p.reload(); await p.waitForTimeout(800);
+    await p.evaluate(() => { quizState = {clientId:'c1', activity:'riposo', giornata:'scrivania', goal:'relax', zones:['cervicale'], mood:'stressato', pressione:'media', prefSoloAria:false};
+      NAV = [{name:'home'}]; VIEW = {name:'proposal'}; render(); });
+    await p.waitForTimeout(400);
+    /* il totem si spegne e si riaccende: la seduta si riprende dalla home */
+    await p.reload(); await p.waitForTimeout(800);
+    const r = await p.evaluate(() => {
+      riapriSeduta('c1', 'registra'); pTab('regola');
+      const prima = {ripresa: !!VIEW.ripresa, D: currentProt.S.fourD, nome: nomeProt(currentProt)};
+      document.querySelector('#regola [data-anc="D-piu"]').click();
+      const dopo = {D: currentProt.S.fourD, nome: nomeProt(currentProt), quadrante: (document.querySelector('#regola .rp-dial[data-anc="D"] b') || {}).textContent,
+        salvata: ((aperte()[0] || {}).prot || {S:{}}).S.fourD};
+      return {prima, dopo}; });
+    await p.reload(); await p.waitForTimeout(800);
+    const dopoRiavvio = await p.evaluate(() => { riapriSeduta('c1', 'registra'); return currentProt.S.fourD; });
+    tac.t('v206 · nella seduta ripresa dopo un riavvio il pannello Regola cambia davvero la seduta (4D, nome) e la modifica resta',
+      r.prima.ripresa && r.dopo.D === r.prima.D + 1 && r.dopo.nome !== r.prima.nome && r.dopo.quadrante === String(r.prima.D + 1)
+      && r.dopo.salvata === r.prima.D + 1 && dopoRiavvio === r.prima.D + 1, JSON.stringify({r, dopoRiavvio}));
+    await ctx.close(); }
+
   tac.t('nessun errore di pagina', !errori.length, errori.join(' | '));
   return tac;
 };
