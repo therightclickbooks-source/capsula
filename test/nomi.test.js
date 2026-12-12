@@ -184,7 +184,8 @@ module.exports = async function(browser){
     out.manoVuoto = document.getElementById('rc_ok').disabled;
     rcSet('prog','P08'); rcSet('fam','Z3'); rcSet('D',2); rcSet('A',3); rcSet('I'); rcSet('G'); rcSet('foot'); rcSet('spegni','braccia'); rcDurata(25);
     const Sm = {fourD:2, airbag:3, ioni:true, calore:false, zerog:true, polpacci:0, plantari:1};
-    out.mano = {prev: document.getElementById('rc_prev').textContent, atteso: MOTORE.nomeProtocollo('P08', Sm, null, MOTORE.varianteNome('P08', undefined, ['braccia'])),
+    /* v207 · il Foot Roller acceso parte dal livello 1, nel motore e a mano */
+    out.mano = {prev: document.getElementById('rc_prev').textContent, atteso: MOTORE.nomeProtocollo('P08', Sm, null, MOTORE.varianteNome('P08', undefined, ['braccia']), 1),
       ok: !document.getElementById('rc_ok').disabled, leg: document.querySelectorAll('#rc_par .rcch b').length,
       spenta: ((document.querySelector('#rc_par .rp-z.off b') || {}).textContent || '').trim()};
     rcExtra(); rcRif('up','on'); rcRif('up','tkey','SHIATSU'); rcRif('dn','on'); rcSet('piedi',2); rcRif('dn','da',24);
@@ -394,7 +395,8 @@ module.exports = async function(browser){
     disegnaProtocollo();
     const pr = costruisciProtocollo(D);
     return {nom: document.querySelector('.targa .nom').textContent, cat: document.querySelector('.targa .cat').textContent,
-      atteso: '“' + MOTORE.nomeProtocollo(pr.prog, pr.S, pr.prog === 'P23' ? pr.aria.icone : null, pr.variante) + '”', prog: pr.prog};
+      /* v207 · col livello del Foot Roller della seduta (di serie 1) */
+      atteso: '“' + MOTORE.nomeProtocollo(pr.prog, pr.S, pr.prog === 'P23' ? pr.aria.icone : null, pr.variante, pr.piedi) + '”', prog: pr.prog, piedi: pr.piedi};
   });
   tac.t('anche la vetrina, dopo il check-in, mostra il nome del protocollo e sotto la categoria', vet.nom === vet.atteso && vet.cat.indexOf(vet.prog) >= 0, JSON.stringify(vet));
   await v.close();

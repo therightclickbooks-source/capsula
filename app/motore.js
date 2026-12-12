@@ -510,9 +510,13 @@ function motoreZenith(inp){
   const zCode = fam + '·' + prog + '·D' + S.fourD + 'A' + S.airbag + (S.ioni ? 'I' : '') + (S.calore ? 'C' : '') + (S.zerog ? 'G' : '');
   /* la variante del nome: cambia con ogni risposta, e non ripete un nome
      che il cliente ha avuto nelle ultime sedute (vedi varianteDa) */
+  /* v207 · il Foot Roller acceso parte dal livello 1 (Plantar Roller
+     Adjustment), come sulla capsula: il livello entra nel nome, e anche nel
+     controllo che il nome nuovo non sia fra quelli delle ultime sedute */
+  const piedi = S.plantari > 0 ? 1 : 0;
   const variante = varianteDa(q, prog, S, prog === 'P23' ? aria.icone : null,
-    (inp.ultime || []).map(u => u && u.nome).filter(Boolean).slice(0, MEMORIA), spente);
-  const out = {prog, fam, S, why, zCode, manualRef, manualBasso, soloAria, soloAriaConflitto, aria, spente, pool, alternato, variante};
+    (inp.ultime || []).map(u => u && u.nome).filter(Boolean).slice(0, MEMORIA), spente, piedi);
+  const out = {prog, fam, S, why, zCode, manualRef, manualBasso, soloAria, soloAriaConflitto, aria, spente, pool, alternato, variante, piedi};
   out.firma = firma(out);
   return out;
 }
@@ -544,12 +548,12 @@ function sommaRisposte(q){
   return pos(V_ATT, q.activity) + (q.activity === 'riposo' ? pos(GIORNATE, q.giornata) : 0)
     + pos(V_OBI, q.goal) + pos(V_UMO, q.mood) + pos(V_PRE, q.pressione) + zone + (totale ? 9 : 0);
 }
-function varianteDa(q, prog, S, zone, recenti, spente){
+function varianteDa(q, prog, S, zone, recenti, spente, piedi){
   const p23 = prog === 'P23', N = p23 ? VAR_N23 : VAR_N, passo = p23 ? 3 : 5;
   const v0 = sommaRisposte(q) % N;
   for(let i = 0; i < N; i++){
     const v = (v0 + i * passo) % N;
-    if(!recenti || recenti.indexOf(nomeProtocollo(prog, S, zone, varianteNome(prog, v, spente))) < 0) return v;
+    if(!recenti || recenti.indexOf(nomeProtocollo(prog, S, zone, varianteNome(prog, v, spente), piedi)) < 0) return v;
   }
   return v0;
 }

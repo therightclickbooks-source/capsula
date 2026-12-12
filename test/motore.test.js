@@ -96,7 +96,8 @@ module.exports = async function(browser){
     const storia = [], nomiV = [];
     for(let i = 0; i < 8; i++){
       const pr = M(Object.assign({}, base, {quiz:qv, ultime:storia.slice()}));
-      const nm = MOTORE.nomeProtocollo(pr.prog, pr.S, null, pr.variante);
+      /* v207 · il nome vero, col livello del Foot Roller (di serie 1) come lo scrive la seduta */
+      const nm = MOTORE.nomeDi(pr, null);
       nomiV.push(nm); storia.unshift({prog:pr.prog, firma:pr.firma, nome:nm});
     }
     out.nomiV = nomiV;

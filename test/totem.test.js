@@ -278,13 +278,18 @@ module.exports = async function(browser){
       TM.ack['refa'] = 1; TM.acc = 11*60 + 50; TM.t0 = TM_NOW(); tmTick();
       rtRif('dn', 'on'); const s = tmStato(tmEl()); o.bassa = s.fase + ' ' + (s.e || {}).id;
       TM.acc = 12*60 + 30; TM.t0 = TM_NOW(); tmTick(); o.dopo40 = tmStato(tmEl()).fase;
-      rtRif('dn', 'da', 10); o.passato = currentProt.manualBasso.da;
-      o.minuti = [...document.querySelectorAll('#regola [data-anc^="dn-da-"]')].map(x => x.textContent.trim()).join(' ');
+      /* v207 · un minuto gia' passato e' quello in cui e' stata accesa: resta quello, e il timer non la richiede */
+      TM.ack['basa'] = 1;
+      rtRif('dn', 'da', 10); o.passato = currentProt.manualBasso.da; o.faseDopo = tmStato(tmEl()).fase;
+      o.minuti = [...document.querySelectorAll('#regola [data-anc^="dn-da-"]')].map(x => x.textContent.trim());
+      o.scelto = (document.querySelector('#regola [data-anc^="dn-da-"].on') || {}).textContent || '';
+      o.tastoAdesso = !!document.querySelector('#regola [data-anc="dn-ora"]');
       return o; });
     tac.t('seduta da 15\': con l\'alta già accesa e confermata, la bassa aggiunta dopo chiede subito «Accendi» e l\'avviso resta',
       r.durata === 15 && r.alta === 'attiva ref' && r.bassa === 'attiva bas' && r.dopo40 === 'attiva', JSON.stringify(r));
-    tac.t('a seduta in corso un minuto già passato vale «adesso», e si offrono solo «⚡ Adesso» e i minuti che mancano',
-      r.passato === 12 && /^⚡ Adesso( \d+:00)+$/.test(r.minuti), JSON.stringify(r));
+    tac.t('v207 · a seduta in corso il minuto scelto resta quello (anche passato), la lista dei minuti resta intera e il timer non la richiede',
+      r.passato === 10 && r.faseDopo !== 'attiva' && r.minuti.length === r.durata - 1 && r.scelto === (r.durata - 10) + ':00'
+      && r.minuti.filter(m => /^⚡/.test(m)).length === 1 && !r.tastoAdesso, JSON.stringify(r));
     await ctx.close(); }
 
   /* 13 · v201 · alta e bassa allineate riga per riga; il Foot Roller a parte */
@@ -490,6 +495,53 @@ module.exports = async function(browser){
     tac.t('v206 · nella seduta ripresa dopo un riavvio il pannello Regola cambia davvero la seduta (4D, nome) e la modifica resta',
       r.prima.ripresa && r.dopo.D === r.prima.D + 1 && r.dopo.nome !== r.prima.nome && r.dopo.quadrante === String(r.prima.D + 1)
       && r.dopo.salvata === r.prima.D + 1 && dopoRiavvio === r.prima.D + 1, JSON.stringify({r, dopoRiavvio}));
+    await ctx.close(); }
+
+  /* 19 · v207 · alta e bassa su due binari separati; i minuti restano tutti
+     e si registra il minuto esatto; il Foot Roller parte dal livello 1 */
+  { const {ctx, p} = await apri(browser, {width:1080, height:1920}, true);
+    p.on('pageerror', e => errori.push(e.message));
+    const r = await p.evaluate(() => {
+      window.__t = 1e7; TM_NOW = () => window.__t;
+      quizState = {clientId:'c1', activity:'riposo', giornata:'scrivania', goal:'sollievo', zones:['cervicale','lombare'], mood:'stanco', pressione:'media', prefSoloAria:false};
+      NAV = [{name:'home'}]; VIEW = {name:'proposal'}; render();
+      if(!currentProt.manualRef) rtRif('up', 'on'); if(!currentProt.manualBasso) rtRif('dn', 'on');
+      const T = currentProt.S.timer, o = {T};
+      /* la bassa da sola parte al suo minuto, non a quello dell'alta */
+      rtRif('up', 'on'); o.bassaDaSola = currentProt.manualBasso.da; rtRif('up', 'on');
+      const lista = lato => [...document.querySelectorAll('#regola [data-anc^="' + lato + '-da-"]')];
+      document.getElementById('qd-tempo').click(); pTab('regola');
+      TM.acc = 5*60 + 5; TM.t0 = TM_NOW(); tmTick();
+      rtRif('up', 'ora'); o.alta = currentProt.manualRef.da; TM.ack['refa'] = 1;
+      TM.acc = 7*60 + 5; TM.t0 = TM_NOW(); tmTick(); render();
+      rtRif('dn', 'ora'); o.bassa = currentProt.manualBasso.da; o.faseBassa = tmStato(tmEl()).fase + ' ' + (tmStato(tmEl()).e || {}).id; TM.ack['basa'] = 1;
+      o.altaDopoBassa = currentProt.manualRef.da;
+      TM.acc = 9*60 + 5; TM.t0 = TM_NOW(); tmTick(); render();
+      o.listaAlta = lista('up').length; o.sceltaAlta = (lista('up').find(x => x.classList.contains('on')) || {}).textContent;
+      o.tastiAdesso = [...document.querySelectorAll('#regola .rcora')].length;
+      o.accesa = [...document.querySelectorAll('#regola .rcora-ok')].map(x => x.textContent).join(' | ');
+      /* il minuto esatto in cui l'alta e' stata accesa: 4, e il timer non la richiede */
+      rtRif('up', 'da', 4); o.altaEsatta = currentProt.manualRef.da; o.faseDopo = tmStato(tmEl()).fase;
+      return o; });
+    tac.t('v207 · la bassa ha il suo minuto anche senza l\'alta (non dipende dall\'altra)', r.bassaDaSola === r.T - 5, JSON.stringify(r));
+    tac.t('v207 · «adesso» sull\'alta e poi sulla bassa: ognuna tiene il suo minuto, senza contrasti',
+      r.alta === 5 && r.bassa === 7 && r.altaDopoBassa === 5 && r.faseBassa === 'attiva bas', JSON.stringify(r));
+    tac.t('v207 · a seduta in corso la lista dei minuti resta intera col minuto scelto acceso, e sulle rifiniture partite non c\'è «Accendila adesso»',
+      r.listaAlta === r.T - 1 && r.sceltaAlta === (r.T - 5) + ':00' && r.tastiAdesso === 0 && /mancavano 15:00/.test(r.accesa), JSON.stringify(r));
+    tac.t('v207 · si registra il minuto esatto (anche passato) e il timer non chiede di riaccenderla',
+      r.altaEsatta === 4 && r.faseDopo !== 'attiva', JSON.stringify(r));
+    const f = await p.evaluate(() => {
+      TM = null; tmSalva && tmSalva();
+      quizState = {clientId:'c1', activity:'riposo', giornata:'tranquilla', goal:'drenaggio', zones:['gambe','piedi'], mood:'stanco', pressione:'media', prefSoloAria:false};
+      RT = null; NAV = [{name:'home'}]; VIEW = {name:'proposal', ptab:'regola'}; render();
+      const st = () => ({acceso: currentProt.S.plantari | 0, livello: piediDi(currentProt), pannello: ((document.querySelector('#regola .rcfoot .opt.on') || {}).textContent || '')});
+      const o = {proposta: st()};
+      rtSet('piedi', 0); o.spento = st();
+      rtSet('foot'); o.riacceso = st();
+      return o; });
+    tac.t('v207 · il Foot Roller acceso parte dal livello 1; «spento» lo spegne e riacceso torna a livello 1',
+      f.proposta.acceso === 1 && f.proposta.livello === 1 && f.proposta.pannello === 'livello 1'
+      && f.spento.acceso === 0 && f.spento.livello === 0 && f.riacceso.acceso === 1 && f.riacceso.livello === 1, JSON.stringify(f));
     await ctx.close(); }
 
   tac.t('nessun errore di pagina', !errori.length, errori.join(' | '));
