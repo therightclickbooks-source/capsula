@@ -32,6 +32,9 @@ module.exports = async function(browser){
       /* la home dell'operatore e' essenziale: check-in, due numeri, ricerca, quattro scorciatoie piccole */
       const h = await p.evaluate(()=>({
         check: !!document.querySelector('.ckbtn'),
+        /* v208 · i tasti prendono il carattere della pagina, non l'Arial del browser */
+        arial: [...document.querySelectorAll('button, input')].filter(e => /^Arial|^system-ui/.test(getComputedStyle(e).fontFamily)).length,
+        mic: document.fonts.check('16px Mic') && [...document.fonts].some(f => f.family === 'Mic' && f.status === 'loaded'),
         stat: document.querySelectorAll('.hstat .stat').length,
         cerca: !!document.querySelector('.cercahome'),
         altro: [...document.querySelectorAll('.hmaltro .hmt')].map(b => b.textContent.trim()).join('|'),
@@ -40,6 +43,7 @@ module.exports = async function(browser){
         ordine: (()=>{ const c = document.querySelector('.ckbtn'), s = document.querySelector('.hstat'), r = document.querySelector('.cercahome'), a = document.querySelector('.hmaltro');
           return c.offsetTop < s.offsetTop && s.offsetTop < r.offsetTop && r.offsetTop < a.offsetTop; })()
       }));
+      tac.t(q + 'nessun tasto in Arial, e il carattere del marchio si carica', h.arial === 0 && h.mic, h.arial + ' ' + h.mic);
       tac.t(q + 'la home ha check-in, due numeri, ricerca e le quattro scorciatoie, in quest\'ordine',
         h.check && h.stat === 2 && h.cerca && h.altro === 'Protocolli|Guida|Scuola|Impost.' && h.ordine, JSON.stringify(h));
       tac.t(q + 'niente frasi a rotazione né Mindset in home, niente gruppi di riquadri', !h.frasi && h.gruppi === 0, JSON.stringify(h));

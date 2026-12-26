@@ -193,6 +193,22 @@ module.exports = async function(browser){
   });
   tac.t('la tastiera ha le file del telefono: 10, 9, 9, 3', JSON.stringify(tel.kb) === '[10,9,9,3]', JSON.stringify(tel.kb));
   tac.t('i tasti sono alti almeno 120 punti', tel.alto >= 120, tel.alto + '');
+
+  /* v208 · «Sei tu?» sta tutto dentro la sua cornice, sopra la tastiera:
+     prima il titolo usciva in alto e «Non sono io» finiva sotto i tasti */
+  const intero = await p.evaluate(()=>{
+    startCheck();
+    const prima = localStorage.getItem('zfl_app_v1');
+    localStorage.setItem('zfl_app_v1', JSON.stringify({clients:[{id:'p1', nome:'Giulia', cognome:'Bianchi', tel:'+39 3330000000'}], sessions:[], checkins:[], operators:[]}));
+    D.nome = 'Giulia'; D.cogn = 'Bianchi'; D.clienteId = null; disegnaPasso();
+    const m = document.querySelector('.match'); if(!m) return {c:false};
+    const r = m.getBoundingClientRect(), k = document.querySelector('.connome .kb').getBoundingClientRect();
+    const figli = [...m.children].map(e=> e.getBoundingClientRect()).filter(q=> q.height);
+    const res = {c:true, dentro: figli.every(q=> q.top >= r.top && q.bottom <= r.bottom), sopra: r.bottom <= k.top, n: figli.length};
+    if(prima === null) localStorage.removeItem('zfl_app_v1'); else localStorage.setItem('zfl_app_v1', prima);
+    go('idle'); return res;
+  });
+  tac.t('«Sei tu?» sta tutto dentro la cornice e sopra la tastiera', intero.c && intero.dentro && intero.sopra, JSON.stringify(intero));
   tac.t('toccando CELLULARE resta solo il tastierino dei numeri', tel.soloNumeri);
   tac.t('il numero si legge a gruppi: 333 123 4', /333 123 4/.test(tel.campo), tel.campo);
   tac.t('col cellulare la frase sotto parla del numero', /cellulare/i.test(tel.sotto), tel.sotto);

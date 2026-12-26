@@ -16,9 +16,16 @@
 @font-face{font-family:Jak; src:url('../fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
   font-weight:200 800; font-display:swap}
 
+/* v208 · i caratteri del marchio. «Mic» (Michroma) e' quello della gift
+   card, il piu' vicino a «FITNESS LAB» del logo: etichette, numeri, nome del
+   protocollo, inviti. «ZIcone» ridisegna a linea i simboli colorati (🔥 🎯 …):
+   il testo resta lo stesso, cambia solo il disegno, uguale su ogni telefono */
+@font-face{font-family:Mic; src:url('../fonts/michroma-latin.woff2') format('woff2'); font-weight:400; font-display:swap}
+@font-face{font-family:ZIcone; src:url('../fonts/zenith-icone.woff2') format('woff2'); font-weight:100 900; font-display:swap;
+  unicode-range:U+231A,U+23F0,U+23F1,U+23F3,U+2600,U+2601,U+2615,U+2696,U+2699,U+26A0,U+26A1,U+26D4,U+2709,U+270B,U+270D,U+2728,U+2764,U+2B50,U+1F300,U+1F305,U+1F308,U+1F30A,U+1F319,U+1F324,U+1F32A,U+1F32C,U+1F338,U+1F33F,U+1F343,U+1F381,U+1F382,U+1F384,U+1F389,U+1F393,U+1F39A,U+1F39B,U+1F39F,U+1F3AF,U+1F3C1,U+1F3C3,U+1F3C5,U+1F3C6,U+1F3CB,U+1F3D4,U+1F3DB,U+1F3E0,U+1F422,U+1F44F,U+1F455,U+1F456,U+1F45F,U+1F464,U+1F465,U+1F46F,U+1F48E,U+1F49D,U+1F4A1,U+1F4A4,U+1F4A7,U+1F4A8,U+1F4AA,U+1F4AC,U+1F4BB,U+1F4BE,U+1F4C4,U+1F4C5,U+1F4C8,U+1F4CA,U+1F4CB,U+1F4CC,U+1F4CD,U+1F4CF,U+1F4D6,U+1F4DD,U+1F4E6,U+1F4F1,U+1F4F2,U+1F501,U+1F504,U+1F506,U+1F507,U+1F508,U+1F50A,U+1F50B,U+1F50E,U+1F50F,U+1F512,U+1F513,U+1F514,U+1F517,U+1F525,U+1F528,U+1F529,U+1F550,U+1F56F,U+1F5A5,U+1F5A8,U+1F5D1,U+1F60A,U+1F60C,U+1F616,U+1F623,U+1F624,U+1F62A,U+1F62C,U+1F634,U+1F642,U+1F64B,U+1F680,U+1F697,U+1F6AB,U+1F6C1,U+1F6CB,U+1F6CC,U+1F6E0,U+1F6F8,U+1F914,U+1F915,U+1F91D,U+1F929,U+1F92B,U+1F92F,U+1F932,U+1F947,U+1F948,U+1F949,U+1F971,U+1F9B4,U+1F9B5,U+1F9B6,U+1F9CD,U+1F9D8,U+1F9E0,U+1F9E6,U+1F9E9,U+1F9EC,U+1F9ED,U+1F9FC,U+1FA79,U+1FAAB,U+1FAB6,U+1FAC1,U+1FAD7,U+1FAE7}
 *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
 html,body{height:100%; background:#000; overflow:hidden;
-  font-family:Jak, system-ui, -apple-system, sans-serif; -webkit-font-smoothing:antialiased}
+  font-family:ZIcone, Jak, system-ui, -apple-system, sans-serif; -webkit-font-smoothing:antialiased}
 
 /* Il chiosco è disegnato una volta sola a 1080×1920 e poi rimpicciolito
    per stare in qualunque schermo: quello che vedi sul telefono è
@@ -54,7 +61,7 @@ html,body{overscroll-behavior:none}
 .aurora{position:absolute; inset:-25%; pointer-events:none}
 .aurora i{position:absolute; border-radius:50%; filter:blur(110px)}
 .a1{width:980px; height:980px; background:#7a496c; opacity:.5;  left:-220px; top:2%;  animation:drift1 30s ease-in-out infinite}
-.a2{width:820px; height:820px; background:#d4af37; opacity:.13; right:-240px; top:30%; animation:drift2 38s ease-in-out infinite}
+.a2{width:820px; height:820px; background:#c99bbb; opacity:.13; right:-240px; top:30%; animation:drift2 38s ease-in-out infinite}
 .a3{width:900px; height:900px; background:#4a2b42; opacity:.55; left:100px; bottom:-12%; animation:drift3 34s ease-in-out infinite}
 .a4{width:700px; height:700px; background:#2f7d99; opacity:.16; right:-160px; bottom:8%; animation:drift4 42s ease-in-out infinite}
 @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(200px,140px) scale(1.16)}}
@@ -71,13 +78,13 @@ html,body{overscroll-behavior:none}
   align-items:center; z-index:20}
 #logo{height:70px; opacity:.97; transition:transform .18s, filter .18s;
   -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; -webkit-user-drag:none; touch-action:manipulation}
-#logo.press{transform:scale(.9); filter:drop-shadow(0 0 30px rgba(212,175,55,.85))}
+#logo.press{transform:scale(.9); filter:drop-shadow(0 0 30px rgba(201,155,187,.85))}
 .head .ente{font-size:16px; letter-spacing:.44em; color:rgba(255,255,255,.45);
   font-weight:700; margin-top:20px}
 #lring{position:absolute; top:-16px; left:50%; transform:translateX(-50%); width:170px; height:100px;
   pointer-events:none; opacity:0}
 #lring.on{opacity:1}
-#lring rect{fill:none; stroke:#d4af37; stroke-width:3; rx:18;
+#lring rect{fill:none; stroke:#c99bbb; stroke-width:3; rx:18;
   stroke-dasharray:520; stroke-dashoffset:520}
 #lring.on rect{animation:fillring 3s linear forwards}
 @keyframes fillring{to{stroke-dashoffset:0}}
@@ -153,7 +160,7 @@ html,body{overscroll-behavior:none}
 .ask .orbs{width:112px; height:112px; border-radius:50%; flex:none; padding:14px; box-sizing:border-box;
   background:radial-gradient(circle at 34% 30%, #3b2638, #140f19 72%);
   display:flex; align-items:center; justify-content:center;
-  box-shadow:0 0 0 2px rgba(230,198,92,.6), 0 14px 40px rgba(212,175,55,.3); animation:breathe 4.4s ease-in-out infinite}
+  box-shadow:0 0 0 2px rgba(201,155,187,.6), 0 14px 40px rgba(201,155,187,.3); animation:breathe 4.4s ease-in-out infinite}
 .ask .capo .tit{font-size:38px; font-weight:800; line-height:1.2}
 .ask .capo .sot{font-size:21px; color:rgba(255,255,255,.55); margin-top:6px}
 /* ── la ricerca e i filtri ──
@@ -164,10 +171,10 @@ html,body{overscroll-behavior:none}
    filtri si prendevano tutta la larghezza e del campo restava un
    quadratino col solo lentino dentro */
 .cerca{margin-top:20px; flex:none; display:flex; flex-direction:column; gap:12px}
-.cbox{--tc:#e6c65c; --tb:rgba(230,198,92,.08); --tp:rgba(230,198,92,.18);
+.cbox{--tc:#dcb3cd; --tb:rgba(201,155,187,.08); --tp:rgba(201,155,187,.18);
   border-radius:22px; padding:0 22px; height:86px;
   display:flex; align-items:center; gap:16px}
-.cbox.on{box-shadow:0 0 0 4px rgba(230,198,92,.18)}
+.cbox.on{box-shadow:0 0 0 4px rgba(201,155,187,.18)}
 .cbox .cic{font-size:30px; flex:none}
 .cbox .ctx{flex:1; min-width:0; font-size:26px; font-weight:700;
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
@@ -189,7 +196,7 @@ html,body{overscroll-behavior:none}
 .filt .fnum{margin-left:9px; font-size:15px; letter-spacing:0; padding:2px 8px; border-radius:999px;
   background:rgba(255,255,255,.1); color:rgba(255,255,255,.75)}
 .filt.on .fnum{background:rgba(0,0,0,.2); color:#0c0a0f}
-#asksot b{color:#eed37a}
+#asksot b{color:#f0d9e8}
 
 /* Due colonne fatte con FLEX, non con GRID.
    Con la griglia le righe restavano alte quanto il minimo della carta e
@@ -216,7 +223,7 @@ html,body{overscroll-behavior:none}
 .qcard .qm{font-size:14px; letter-spacing:.14em; font-weight:800; color:var(--tc);
   margin-top:auto}
 .qcard .top{position:absolute; right:20px; top:20px; font-size:14px; font-weight:800;
-  letter-spacing:.12em; color:#0c0a0f; background:#e6c65c; border-radius:999px;
+  letter-spacing:.12em; color:#2b1526; background:#dcb3cd; border-radius:999px;
   padding:6px 14px}
 .vuoto{grid-column:1 / -1; text-align:center; padding:60px 30px;
   color:rgba(255,255,255,.5); font-size:26px; line-height:1.5}
@@ -303,31 +310,31 @@ html,body{overscroll-behavior:none}
 .crow .cdr{display:flex; gap:16px; align-items:flex-start; padding:9px 0; border-top:1px solid rgba(255,255,255,.1)}
 .crow .cdz em + .cdr{border-top:none; padding-top:2px}
 .crow .cdk{flex:none; width:104px; text-align:center; padding:7px 0; border-radius:999px; font-size:17px; font-weight:800;
-  letter-spacing:.06em; color:#1a1320; background:linear-gradient(120deg,#f3dc8a,#e6c65c)}
+  letter-spacing:.06em; color:#2b1526; background:linear-gradient(120deg,#f0d9e8,#dcb3cd)}
 .crow .cdt{font-size:19.5px; line-height:1.4; color:rgba(255,255,255,.9)}
 .crow .cdt b{color:#fff}
 .crow .cvl{display:block; margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,.12)}
-.crow.on .cvl em{color:#e6c65c}
+.crow.on .cvl em{color:#dcb3cd}
 .crow .cvb{display:block; margin:4px 0 12px}
 .crow .cv1,.crow .cv2{display:flex; align-items:center; gap:14px; height:44px; margin-top:8px}
 .crow .cv1 i,.crow .cv2 i{display:block; height:100%; border-radius:12px}
 .crow .cv1 i{background:rgba(255,255,255,.28)}
-.crow .cv2 i{background:linear-gradient(90deg, var(--rc), #e6c65c); box-shadow:0 0 28px -6px #e6c65c}
+.crow .cv2 i{background:linear-gradient(90deg, var(--rc), #dcb3cd); box-shadow:0 0 28px -6px #dcb3cd}
 .crow .cv1 b,.crow .cv2 b{font-size:18px; font-weight:800; white-space:nowrap; color:rgba(255,255,255,.7)}
-.crow .cv2 b{color:#e6c65c}
+.crow .cv2 b{color:#dcb3cd}
 .crow .cv1,.crow .cv2{position:relative}
 .crow .cv1 b,.crow .cv2 b{position:absolute; left:16px; color:#1a1320}
 .crow .cv1 b{color:#fff}
 .crow .cvt{display:block; font-size:20px; line-height:1.4; color:#fff}
 /* «fa per te se…»: la prima cosa che si legge, in chiaro e con la spunta */
 .perte{display:block; margin-top:12px; padding:14px 18px 12px; border-radius:18px;
-  background:color-mix(in srgb, var(--rc, var(--mc, #e6c65c)) 14%, rgba(0,0,0,.2));
-  border:1px solid color-mix(in srgb, var(--rc, var(--mc, #e6c65c)) 45%, transparent)}
+  background:color-mix(in srgb, var(--rc, var(--mc, #dcb3cd)) 14%, rgba(0,0,0,.2));
+  border:1px solid color-mix(in srgb, var(--rc, var(--mc, #dcb3cd)) 45%, transparent)}
 .perte em{display:block; font-style:normal; font-size:14.5px; letter-spacing:.16em; font-weight:800;
-  text-transform:uppercase; margin-bottom:8px; color:var(--rc, var(--mc, #e6c65c))}
+  text-transform:uppercase; margin-bottom:8px; color:var(--rc, var(--mc, #dcb3cd))}
 .perte .pt1{display:flex; gap:12px; align-items:baseline; font-size:22px; line-height:1.35;
   color:rgba(255,255,255,.92); padding:4px 0}
-.perte .pt1 i{font-style:normal; font-weight:800; color:var(--rc, var(--mc, #e6c65c)); flex:none}
+.perte .pt1 i{font-style:normal; font-weight:800; color:var(--rc, var(--mc, #dcb3cd)); flex:none}
 .perte .pt1 b{color:#fff}
 
 /* ══════════════════════════════════════════════════════════════
@@ -338,7 +345,7 @@ html,body{overscroll-behavior:none}
 .prog{position:absolute; top:11.2%; left:64px; right:64px; height:10px;
   background:rgba(255,255,255,.1); border-radius:5px; overflow:hidden; z-index:16}
 .prog i{display:block; height:100%; width:0; border-radius:5px;
-  background:linear-gradient(90deg,#a9779a,#e6c65c); transition:width .5s cubic-bezier(.22,1,.36,1)}
+  background:linear-gradient(90deg,#a9779a,#dcb3cd); transition:width .5s cubic-bezier(.22,1,.36,1)}
 
 /* Anche le sei domande vivono a fasce fisse, come la vetrina: la
    domanda sta sempre alla stessa altezza, le risposte sempre nella
@@ -349,9 +356,9 @@ html,body{overscroll-behavior:none}
 .fhead{position:absolute; left:56px; right:56px; top:13.4%; height:12.2%; text-align:center}
 .qsteps{display:flex; gap:9px; justify-content:center; margin-bottom:14px}
 .qsteps i{width:34px; height:6px; border-radius:3px; background:rgba(255,255,255,.16)}
-.qsteps i.fatto{background:rgba(230,198,92,.55)}
-.qsteps i.now{background:#e6c65c; box-shadow:0 0 14px rgba(230,198,92,.7)}
-.form .step{font-size:20px; letter-spacing:.24em; color:#e6c65c; font-weight:800}
+.qsteps i.fatto{background:rgba(201,155,187,.55)}
+.qsteps i.now{background:#dcb3cd; box-shadow:0 0 14px rgba(201,155,187,.7)}
+.form .step{font-size:20px; letter-spacing:.24em; color:#dcb3cd; font-weight:800}
 .form .q{font-size:50px; font-weight:800; line-height:1.14; margin-top:14px; letter-spacing:-.015em}
 .form .qs{font-size:22px; color:rgba(255,255,255,.55); margin-top:10px}
 
@@ -362,7 +369,7 @@ html,body{overscroll-behavior:none}
   border-radius:999px; padding:10px 20px; font-size:19px; font-weight:700; cursor:pointer;
   display:flex; align-items:center; gap:9px; white-space:nowrap}
 .rc em{font-style:normal; font-size:14px; letter-spacing:.14em; font-weight:800;
-  color:rgba(230,198,92,.85)}
+  color:rgba(201,155,187,.85)}
 
 .corpo{position:absolute; left:56px; right:56px; top:32.4%; height:54.2%;
   display:flex; flex-direction:column; justify-content:center; overflow-y:auto}
@@ -450,14 +457,14 @@ html,body{overscroll-behavior:none}
 .match{background:rgba(23,20,29,.8); border:2px solid rgba(255,255,255,.12);
   border-radius:26px; padding:20px 26px; min-height:176px;
   display:flex; flex-direction:column; justify-content:center}
-.match.uno{border-color:rgba(230,198,92,.6); background:rgba(212,175,55,.08)}
+.match.uno{border-color:rgba(201,155,187,.6); background:rgba(201,155,187,.08)}
 .match.zero{border-color:rgba(79,184,221,.4); background:rgba(79,184,221,.06)}
 .match.omo{border-color:rgba(245,158,11,.6); background:rgba(245,158,11,.07)}
 .mh{display:flex; align-items:center; gap:14px; margin-bottom:16px}
 .mn{width:52px; height:52px; border-radius:50%; flex:none; display:flex; align-items:center;
   justify-content:center; font-size:24px; font-weight:800;
   background:rgba(255,255,255,.09); color:#fff}
-.match.uno .mn{background:#e6c65c; color:#0c0a0f}
+.match.uno .mn{background:#dcb3cd; color:#2b1526}
 .match.zero .mn{background:rgba(79,184,221,.25); color:#8fd3ec}
 .match.omo .mn{background:rgba(245,158,11,.25); color:#f5c469}
 .mt{flex:1; min-width:0; display:flex; flex-direction:column}
@@ -479,7 +486,7 @@ html,body{overscroll-behavior:none}
 
 /* la scheda scoperta */
 .trov{display:flex; align-items:center; gap:22px; background:rgba(255,255,255,.06);
-  border:2px solid #e6c65c; border-radius:22px; padding:20px 24px; cursor:pointer}
+  border:2px solid #dcb3cd; border-radius:22px; padding:20px 24px; cursor:pointer}
 .trov .av{width:72px; height:72px; border-radius:50%; flex:none; background:#7a496c;
   display:flex; align-items:center; justify-content:center; font-size:29px; font-weight:800}
 .trov .tx{flex:1; min-width:0; display:flex; flex-direction:column}
@@ -499,7 +506,7 @@ html,body{overscroll-behavior:none}
 .scelta span{display:flex; align-items:center; justify-content:center; border-radius:18px;
   font-weight:800; cursor:pointer}
 .scelta .si{background:linear-gradient(135deg,#b584a6,#7a496c); color:#fff}
-.match.domanda{border-color:rgba(230,198,92,.85); box-shadow:0 0 0 6px rgba(230,198,92,.12)}
+.match.domanda{border-color:rgba(201,155,187,.85); box-shadow:0 0 0 6px rgba(201,155,187,.12)}
 .trov.fatto .go{background:rgba(95,208,138,.2); color:#5fd08a; transition:opacity .22s ease, transform .22s ease}
 .trov.fatto .go.cambia{opacity:0; transform:scale(.9)}
 /* il segno verde diventato AVANTI: lo stesso tasto del fondo, e respira
@@ -518,11 +525,11 @@ html,body{overscroll-behavior:none}
 .cifre i{width:72px; height:88px; border-radius:18px; background:rgba(255,255,255,.05);
   border:2px solid rgba(255,255,255,.16); display:flex; align-items:center;
   justify-content:center; font-size:44px; font-weight:800; font-style:normal}
-.cifre i.f{border-color:#e6c65c; background:rgba(212,175,55,.14); color:#eed37a}
+.cifre i.f{border-color:#dcb3cd; background:rgba(201,155,187,.14); color:#f0d9e8}
 
 .numpad{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
 .numpad .key{height:82px; font-size:34px}
-.caret{display:inline-block; width:3px; height:38px; background:#e6c65c; margin-left:4px;
+.caret{display:inline-block; width:3px; height:38px; background:#dcb3cd; margin-left:4px;
   animation:blink2 1s step-end infinite; vertical-align:middle}
 @keyframes blink2{50%{opacity:0}}
 .kb{display:flex; flex-direction:column; gap:11px; flex:none}
@@ -568,8 +575,8 @@ html,body{overscroll-behavior:none}
   opacity:0; transform:translateY(24px);
   transition:opacity .45s, transform .45s, border-color .2s, background .2s}
 .opt.in{opacity:1; transform:none}
-.opt.sel{border-color:#e6c65c; background:rgba(212,175,55,.14);
-  box-shadow:0 0 0 4px rgba(212,175,55,.12)}
+.opt.sel{border-color:#dcb3cd; background:rgba(201,155,187,.14);
+  box-shadow:0 0 0 4px rgba(201,155,187,.12)}
 /* L'icona sta dentro una piastrella, come nel gestionale. Prima le
    emoji galleggiavano nel vuoto e ognuna aveva la sua misura: cinque
    icone di cinque grandezze diverse, e la colonna non stava dritta.
@@ -579,20 +586,20 @@ html,body{overscroll-behavior:none}
   display:flex; align-items:center; justify-content:center; line-height:1;
   background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.13);
   transition:background .2s, border-color .2s}
-.opt.sel .oi{background:rgba(212,175,55,.2); border-color:rgba(230,198,92,.6)}
+.opt.sel .oi{background:rgba(201,155,187,.2); border-color:rgba(201,155,187,.6)}
 .opt .ox{flex:1; min-width:0; display:flex; flex-direction:column}
 .opt .ot{font-size:30px; font-weight:800; line-height:1.2}
 .opt .od{font-size:23px; color:rgba(255,255,255,.82); font-weight:500; margin-top:5px; line-height:1.3}
 /* dove conta la situazione, il nome va in targhetta e la situazione in grande */
-.opts.spiega .opt .ot{font-size:17px; letter-spacing:.16em; text-transform:uppercase; color:#e6c65c; margin-bottom:6px}
+.opts.spiega .opt .ot{font-size:17px; letter-spacing:.16em; text-transform:uppercase; color:#dcb3cd; margin-bottom:6px}
 .opts.spiega .opt .od{font-size:26px; color:#fff; font-weight:700; line-height:1.22; margin-top:0}
-.opts.spiega .opt.sel .ot{color:#f3dc8a}
+.opts.spiega .opt.sel .ot{color:#f0d9e8}
 /* La spunta compare solo su quella scelta. Prima c'erano sei cerchietti
    vuoti in colonna, e sei cerchietti vuoti sembrano sei caselle da
    riempire tutte. */
 .opt .ck{width:46px; height:46px; border-radius:50%; flex:none;
   display:flex; align-items:center; justify-content:center;
-  font-size:25px; font-weight:800; color:#0c0a0f; background:#e6c65c;
+  font-size:25px; font-weight:800; color:#2b1526; background:#dcb3cd;
   opacity:0; transform:scale(.5); transition:opacity .22s, transform .22s}
 .opt.sel .ck{opacity:1; transform:none}
 
@@ -604,10 +611,10 @@ html,body{overscroll-behavior:none}
   background:rgba(255,255,255,.04); border:2px dashed rgba(255,255,255,.2);
   border-radius:24px; font-size:22px; font-weight:700; color:rgba(255,255,255,.74);
   transition:transform .14s cubic-bezier(.32,.72,0,1), border-color .2s, color .2s}
-.qinfo:active{transform:scale(.985); border-color:#e6c65c; color:#eed37a}
+.qinfo:active{transform:scale(.985); border-color:#dcb3cd; color:#f0d9e8}
 .qinfo .ii{width:46px; height:46px; border-radius:50%; flex:none; display:flex;
   align-items:center; justify-content:center; font-size:26px; font-weight:800;
-  border:2px solid rgba(230,198,92,.55); color:#eed37a}
+  border:2px solid rgba(201,155,187,.55); color:#f0d9e8}
 
 /* il foglio che sale dal basso: i macchinari del centro */
 .velo{position:absolute; inset:0; z-index:80; background:rgba(6,4,9,.84);
@@ -646,11 +653,11 @@ html,body{overscroll-behavior:none}
 .mac .mfd{font-size:19px; line-height:1.42; color:rgba(255,255,255,.58); margin-top:12px}
 .mac .mfd b{color:rgba(255,255,255,.9)}
 .mac .mfz{font-size:19px; line-height:1.42; margin-top:11px; padding-left:20px;
-  border-left:3px solid rgba(230,198,92,.6); color:rgba(255,255,255,.88)}
-.mac .mfz b{color:#eed37a}
-.mac .mfz .pk-t{display:block; font-size:14px; letter-spacing:.14em; font-weight:800; text-transform:uppercase; color:#eed37a; margin-bottom:6px}
+  border-left:3px solid rgba(201,155,187,.6); color:rgba(255,255,255,.88)}
+.mac .mfz b{color:#f0d9e8}
+.mac .mfz .pk-t{display:block; font-size:14px; letter-spacing:.14em; font-weight:800; text-transform:uppercase; color:#f0d9e8; margin-bottom:6px}
 .mac .mfz .pk-r{display:block; margin-top:5px}
-.mac .mfz .pk-r > .pk-k{display:inline-block; min-width:92px; color:#1a1320; background:linear-gradient(120deg,#f3dc8a,#e6c65c); border-radius:999px; padding:1px 12px; font-size:16px; text-align:center; margin-right:8px}
+.mac .mfz .pk-r > .pk-k{display:inline-block; min-width:92px; color:#2b1526; background:linear-gradient(120deg,#f0d9e8,#dcb3cd); border-radius:999px; padding:1px 12px; font-size:16px; text-align:center; margin-right:8px}
 .mac .mfz .pk-v{display:block; margin-top:9px; padding-top:8px; border-top:1px solid rgba(255,255,255,.12); color:#fff}
 
 /* ══ LE ZONE DEL CORPO — LA SAGOMA RIFATTA DA CAPO ══
@@ -676,9 +683,9 @@ html,body{overscroll-behavior:none}
 .bodyfig .dett path{fill:none; stroke:rgba(255,255,255,.13); stroke-width:1.1; stroke-linecap:round; pointer-events:none}
 .bodyfig .bz{cursor:pointer}
 .bodyfig .bz rect{fill:rgba(255,255,255,.10); stroke:#0c0a0f; stroke-width:2.6; transition:fill .25s}
-.bodyfig .bz:active rect{fill:rgba(230,198,92,.4)}
-.bodyfig .bz.on rect{fill:#e6c65c; fill-opacity:.9; stroke:#0c0a0f; filter:none}
-.bodyfig .bz.on{filter:drop-shadow(0 0 10px rgba(230,198,92,.75))}
+.bodyfig .bz:active rect{fill:rgba(201,155,187,.4)}
+.bodyfig .bz.on rect{fill:#dcb3cd; fill-opacity:.9; stroke:#2b1526; filter:none}
+.bodyfig .bz.on{filter:drop-shadow(0 0 10px rgba(201,155,187,.75))}
 .bodyfig .parte{fill:rgba(255,255,255,.07); stroke:rgba(255,255,255,.2);
   stroke-width:1.3}
 .bodyfig .face circle{fill:rgba(255,255,255,.5); stroke:none}
@@ -695,11 +702,11 @@ html,body{overscroll-behavior:none}
   border-radius:24px; min-height:78px; padding:14px 18px; font-size:28px; font-weight:800;
   display:flex; align-items:center; justify-content:center; text-align:center; cursor:pointer;
   transition:background .2s, border-color .2s}
-.zchip.on{border-color:#e6c65c; background:rgba(212,175,55,.17)}
+.zchip.on{border-color:#dcb3cd; background:rgba(201,155,187,.17)}
 .ztier .zchip{min-width:200px; padding:14px 28px; white-space:nowrap}
 .zn{position:absolute; top:-13px; right:-11px; width:38px; height:38px; border-radius:50%;
-  background:#e6c65c; color:#0c0a0f; font-size:21px; font-weight:800;
-  display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px #0c0a0f}
+  background:#dcb3cd; color:#2b1526; font-size:21px; font-weight:800;
+  display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px #2b1526}
 
 .zapex{display:grid; grid-template-columns:1fr 1fr; gap:18px;
   max-width:920px; margin:4px auto 0}
@@ -708,23 +715,23 @@ html,body{overscroll-behavior:none}
    prima volta — deve trovarle senza cercarle. Non gridano: il fondo
    appena caldo, il filo d'oro un po' piu' presente, la piastrella
    dell'icona accesa. Basta questo perche' l'occhio ci cada. */
-.zquick{background:linear-gradient(150deg, rgba(230,198,92,.11), rgba(255,255,255,.035));
-  border:2px solid rgba(230,198,92,.34); border-radius:22px; min-height:92px;
+.zquick{background:linear-gradient(150deg, rgba(201,155,187,.11), rgba(255,255,255,.035));
+  border:2px solid rgba(201,155,187,.34); border-radius:22px; min-height:92px;
   padding:14px 22px; display:flex; align-items:center; gap:18px; cursor:pointer;
   transition:background .2s, border-color .2s}
-.zquick.on{border-color:#e6c65c; background:rgba(212,175,55,.2)}
+.zquick.on{border-color:#dcb3cd; background:rgba(201,155,187,.2)}
 .zquick .zqi{font-size:30px; flex:none; width:60px; height:60px; border-radius:18px;
   display:flex; align-items:center; justify-content:center; line-height:1;
-  background:rgba(230,198,92,.14); border:1px solid rgba(230,198,92,.34)}
+  background:rgba(201,155,187,.14); border:1px solid rgba(201,155,187,.34)}
 .zquick .zqx{display:flex; flex-direction:column; min-width:0}
-.zquick .zql{font-size:28px; font-weight:800; line-height:1.2; color:#f4e7c4}
+.zquick .zql{font-size:28px; font-weight:800; line-height:1.2; color:#f7eaf2}
 .zquick .zqs{font-size:20px; color:rgba(255,255,255,.55); margin-top:4px}
 .zhint{text-align:center; font-size:20px; color:rgba(255,255,255,.5); margin-top:8px}
-.zhint b{color:#e6c65c}
+.zhint b{color:#dcb3cd}
 
 /* l'avviso quando si prova a prendere la quarta zona */
 .tost{position:absolute; left:50%; top:9%; transform:translate(-50%,-16px); z-index:70;
-  background:rgba(23,20,29,.97); border:1px solid rgba(230,198,92,.5); border-radius:20px;
+  background:rgba(23,20,29,.97); border:1px solid rgba(201,155,187,.5); border-radius:20px;
   padding:20px 34px; font-size:24px; font-weight:700; opacity:0; pointer-events:none;
   transition:opacity .3s, transform .3s; white-space:nowrap}
 .tost.on{opacity:1; transform:translate(-50%,0)}
@@ -753,8 +760,8 @@ html,body{overscroll-behavior:none}
 /* la via di casa: da una risposta si deve poter tornare alla vetrina
    senza passare per l'elenco. Prima l'unica strada era «‹ Altre
    domande», e chi voleva uscire restava dentro. */
-.nav.casa{background:rgba(230,198,92,.12); border:1.5px solid rgba(230,198,92,.45);
-  font-size:25px; color:#eed37a}
+.nav.casa{background:rgba(201,155,187,.12); border:1.5px solid rgba(201,155,187,.45);
+  font-size:25px; color:#f0d9e8}
 .nav.next{background:linear-gradient(135deg,#a9779a,#7a496c); box-shadow:0 16px 44px rgba(122,73,108,.45)}
 .nav.next.off{opacity:.3; pointer-events:none; box-shadow:none}
 
@@ -776,7 +783,7 @@ html,body{overscroll-behavior:none}
    saluto restava mezzo metro di nero per niente */
 .done{display:flex; flex-direction:column;
   align-items:center; justify-content:center; padding:74px 80px 34px; text-align:center}
-.done .ring{width:210px; height:210px; border-radius:50%; border:4px solid #e6c65c;
+.done .ring{width:210px; height:210px; border-radius:50%; border:4px solid #dcb3cd;
   display:flex; align-items:center; justify-content:center; font-size:104px;
   animation:pop .7s cubic-bezier(.22,1.4,.36,1) both}
 @keyframes pop{0%{transform:scale(.3); opacity:0} 100%{transform:scale(1); opacity:1}}
@@ -791,14 +798,14 @@ html,body{overscroll-behavior:none}
 .premibox .pbu b{color:#eed37a}
 .premibox .pblink{display:inline-block; margin-top:16px; font-size:21px; font-weight:800; color:#eed37a; cursor:pointer}
 .done .big{font-size:70px; font-weight:800; margin-top:42px; line-height:1.1; letter-spacing:-.02em}
-.done .big span{color:#e6c65c}
+.done .big span{color:#dcb3cd}
 .done .sit{font-size:42px; font-weight:800; margin-top:28px}
 .done .msg{font-size:26px; color:rgba(255,255,255,.68); margin-top:22px; line-height:1.5; max-width:760px}
 .done .chips{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:34px}
 .done .chip{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16);
   border-radius:999px; padding:14px 26px; font-size:22px; font-weight:700}
 .done .wait{margin-top:46px; font-size:20px; color:rgba(255,255,255,.35)}
-.giu{margin-top:30px; font-size:22px; font-weight:800; letter-spacing:.1em; color:#e6c65c;
+.giu{margin-top:30px; font-size:22px; font-weight:800; letter-spacing:.1em; color:#dcb3cd;
   animation:sciv 2.2s ease-in-out infinite}
 @keyframes sciv{0%,100%{transform:translateY(0); opacity:.7} 50%{transform:translateY(9px); opacity:1}}
 
@@ -843,13 +850,13 @@ html,body{overscroll-behavior:none}
    perché questa schermata resta accesa per tutta la mezz'ora in cui
    l'operatore imposta la capsula, e da un metro si deve leggere. */
 .targa{display:flex; align-items:stretch; border-radius:30px; overflow:hidden;
-  border:1.5px solid rgba(230,198,92,.42); background:rgba(230,198,92,.055)}
-.targa .tsx{padding:28px 32px; border-right:1.5px solid rgba(230,198,92,.3);
+  border:1.5px solid rgba(201,155,187,.42); background:rgba(201,155,187,.055)}
+.targa .tsx{padding:28px 32px; border-right:1.5px solid rgba(201,155,187,.3);
   display:flex; flex-direction:column; justify-content:center; flex:none}
 .targa .codk{font-size:16px; letter-spacing:.18em; font-weight:800;
-  color:rgba(230,198,92,.6); margin-bottom:10px}
+  color:rgba(201,155,187,.6); margin-bottom:10px}
 .targa .cod{font-family:ui-monospace,Menlo,monospace; font-size:44px; font-weight:800;
-  letter-spacing:.04em; color:#eed37a; line-height:1}
+  letter-spacing:.04em; color:#f0d9e8; line-height:1}
 .targa .tdx{flex:1; min-width:0; padding:26px 32px; display:flex;
   flex-direction:column; justify-content:center}
 .targa .fam{display:flex; align-items:center; gap:11px; font-size:21px; font-weight:700;
@@ -861,7 +868,7 @@ html,body{overscroll-behavior:none}
 .targa .rig{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
 .targa .pil{font-size:19px; font-weight:800; padding:9px 18px; border-radius:999px;
   background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14)}
-.targa .pil.oro{background:rgba(230,198,92,.14); border-color:rgba(230,198,92,.45); color:#eed37a}
+.targa .pil.oro{background:rgba(201,155,187,.14); border-color:rgba(201,155,187,.45); color:#f0d9e8}
 
 /* ── le tre fasi: il rituale della seduta ──
    Non sono decorazione: sono esattamente quello che l'operatore fa
@@ -904,18 +911,18 @@ html,body{overscroll-behavior:none}
    sbagliato lì non è una nota storta — sposta la taratura del cliente
    dalla parte opposta per le sedute successive. */
 .perTe{margin-top:26px; border-radius:30px; padding:30px 34px;
-  border:1.5px solid rgba(230,198,92,.4);
-  background:linear-gradient(150deg, rgba(230,198,92,.1), rgba(169,119,154,.07))}
+  border:1.5px solid rgba(201,155,187,.4);
+  background:linear-gradient(150deg, rgba(201,155,187,.1), rgba(169,119,154,.07))}
 .perTe .th{display:flex; align-items:center; gap:16px; margin-bottom:18px}
 .perTe .tn{width:54px; height:54px; border-radius:18px; flex:none; display:flex;
   align-items:center; justify-content:center; font-size:25px;
-  background:rgba(230,198,92,.18); border:1px solid rgba(230,198,92,.5); color:#eed37a}
-.perTe .tk{display:block; font-size:20px; letter-spacing:.2em; font-weight:800; color:#eed37a}
+  background:rgba(201,155,187,.18); border:1px solid rgba(201,155,187,.5); color:#f0d9e8}
+.perTe .tk{display:block; font-size:20px; letter-spacing:.2em; font-weight:800; color:#f0d9e8}
 .perTe .ts{display:block; font-size:19px; color:rgba(255,255,255,.5); margin-top:4px}
 .perTe .tp{font-size:26px; line-height:1.46; color:rgba(255,255,255,.88)}
 .perTe .tp + .tp{margin-top:18px}
 .perTe .tp b{color:#fff}
-.perTe .oro{color:#eed37a}
+.perTe .oro{color:#f0d9e8}
 .scala{display:flex; gap:12px; margin-top:22px}
 .grad{flex:1; border-radius:22px; padding:18px 16px; text-align:center;
   border:1.5px solid color-mix(in srgb, var(--gc) 42%, transparent);
@@ -928,7 +935,7 @@ html,body{overscroll-behavior:none}
   display:flex; align-items:center; gap:18px}
 .memo .mi2{font-size:34px; flex:none}
 .memo .mt2{flex:1; min-width:0; font-size:21px; line-height:1.42; color:rgba(255,255,255,.72)}
-.memo .mt2 b{color:#eed37a}
+.memo .mt2 b{color:#f0d9e8}
 
 /* ── la parte che è per l'operatore, e lo dice ──
    Il cliente la legge lo stesso: dirgli che non è per lui lo
@@ -946,7 +953,7 @@ html,body{overscroll-behavior:none}
 .perOp .ot2{display:block; font-size:29px; font-weight:800; line-height:1.15;
   color:rgba(255,255,255,.82)}
 .perOp .os2{display:block; font-size:20px; color:rgba(255,255,255,.5); margin-top:5px}
-.btit{font-size:20px; letter-spacing:.24em; font-weight:800; color:#e6c65c;
+.btit{font-size:20px; letter-spacing:.24em; font-weight:800; color:#dcb3cd;
   text-align:center; margin-bottom:10px}
 .bsot{font-size:24px; color:rgba(255,255,255,.55); text-align:center; margin-bottom:34px}
 
@@ -974,10 +981,10 @@ html,body{overscroll-behavior:none}
 .pchips{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px}
 .pchip{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16);
   border-radius:999px; padding:12px 24px; font-size:21px; font-weight:700}
-.pchip.pro{background:rgba(212,175,55,.16); border-color:rgba(212,175,55,.5); color:#eed37a}
+.pchip.pro{background:rgba(201,155,187,.16); border-color:rgba(201,155,187,.5); color:#f0d9e8}
 .zcode{margin-top:24px; display:flex; align-items:center; gap:16px; flex-wrap:wrap}
-.zcode .zv{background:rgba(212,175,55,.14); border:1px solid rgba(212,175,55,.5);
-  border-radius:16px; padding:14px 24px; font-size:28px; font-weight:800; color:#eed37a;
+.zcode .zv{background:rgba(201,155,187,.14); border:1px solid rgba(201,155,187,.5);
+  border-radius:16px; padding:14px 24px; font-size:28px; font-weight:800; color:#f0d9e8;
   font-variant-numeric:tabular-nums; letter-spacing:.04em}
 .zcode .zk{font-size:18px; color:rgba(255,255,255,.42); line-height:1.4}
 .setgrid{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:26px}
@@ -988,18 +995,18 @@ html,body{overscroll-behavior:none}
 .setcell .sl{font-size:16px; color:rgba(255,255,255,.45); margin-top:8px}
 /* le sei risposte nell'ordine esatto in cui il gestionale le chiede:
    l'operatore le ricopia dall'alto in basso senza dover pensare */
-.ricopia{background:rgba(230,198,92,.09); border:1px solid rgba(230,198,92,.38);
+.ricopia{background:rgba(201,155,187,.09); border:1px solid rgba(201,155,187,.38);
   border-radius:26px; padding:30px 34px; margin-bottom:30px}
-.ricopia .sh .sn{background:rgba(230,198,92,.18); border-color:rgba(230,198,92,.5);
-  color:#eed37a}
-.ricopia .sh .st{color:#eed37a}
-.ricopia .tt{display:block; font-size:22px; font-weight:800; color:#eed37a;
+.ricopia .sh .sn{background:rgba(201,155,187,.18); border-color:rgba(201,155,187,.5);
+  color:#f0d9e8}
+.ricopia .sh .st{color:#f0d9e8}
+.ricopia .tt{display:block; font-size:22px; font-weight:800; color:#f0d9e8;
   letter-spacing:.06em; margin-bottom:18px}
 .rgrid{display:flex; flex-direction:column; gap:10px}
 .rr{display:flex; align-items:center; gap:16px; background:rgba(255,255,255,.04);
   border-radius:16px; padding:14px 18px}
-.rn{width:38px; height:38px; border-radius:50%; flex:none; background:rgba(230,198,92,.18);
-  border:1px solid rgba(230,198,92,.45); color:#eed37a; font-size:19px; font-weight:800;
+.rn{width:38px; height:38px; border-radius:50%; flex:none; background:rgba(201,155,187,.18);
+  border:1px solid rgba(201,155,187,.45); color:#f0d9e8; font-size:19px; font-weight:800;
   display:flex; align-items:center; justify-content:center}
 .rk{flex:none; width:190px; font-size:18px; letter-spacing:.12em; font-weight:800;
   color:rgba(255,255,255,.45)}
@@ -1085,20 +1092,20 @@ html,body{overscroll-behavior:none}
    bisogni da toccare, il nastro di oggi, l'invito, e le due strade in
    piu' (domande e respiro). Le misure sono quelle del render approvato.
    ══════════════════════════════════════════════════════════════ */
-.gold{background:linear-gradient(95deg,#f7e3a0,#e6c65c 45%,#d4a43a); -webkit-background-clip:text; background-clip:text; color:transparent}
+.gold{background:linear-gradient(95deg,#fbeff6,#dcb3cd 45%,#b985a8); -webkit-background-clip:text; background-clip:text; color:transparent}
 .vetr{left:64px; right:64px; top:10.2%; bottom:4.6%; justify-content:space-between}
 .zpast{width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800; line-height:1;
   background:rgba(255,255,255,.12); border:2px solid rgba(255,255,255,.28); color:#fff; flex:none; padding-bottom:3px}
 
 /* ── la frase grande, con la capsula a destra ── */
 .zhero{position:relative; height:548px; flex:none}
-.zgancio.t-c{background:rgba(230,198,92,.12); border-color:rgba(230,198,92,.45); color:#f3dc8a}
-.zgancio.t-r{background:rgba(230,198,92,.12); border-color:rgba(230,198,92,.45); color:#f3dc8a}
+.zgancio.t-c{background:rgba(201,155,187,.12); border-color:rgba(201,155,187,.45); color:#f0d9e8}
+.zgancio.t-r{background:rgba(201,155,187,.12); border-color:rgba(201,155,187,.45); color:#f0d9e8}
 .zgancio.t-d{background:rgba(143,211,236,.12); border-color:rgba(143,211,236,.45); color:#bfe6f5}
 .zgancio{transition:all .5s; display:inline-flex; align-items:center; gap:18px; padding:12px 24px 12px 22px; border-radius:999px; font-size:21px; font-weight:800; letter-spacing:.2em;
   background:rgba(226,189,212,.10); border:1.5px solid rgba(226,189,212,.35); color:#f1d9e7}
-.zgancio i{width:12px; height:12px; border-radius:50%; background:#e6c65c; animation:zpolso 1.6s ease-out infinite}
-@keyframes zpolso{0%{box-shadow:0 0 0 0 rgba(230,198,92,.7)} 100%{box-shadow:0 0 0 16px rgba(230,198,92,0)}}
+.zgancio i{width:12px; height:12px; border-radius:50%; background:#dcb3cd; animation:zpolso 1.6s ease-out infinite}
+@keyframes zpolso{0%{box-shadow:0 0 0 0 rgba(201,155,187,.7)} 100%{box-shadow:0 0 0 16px rgba(201,155,187,0)}}
 .zslides{position:relative; height:384px; margin-top:28px; z-index:3; cursor:pointer}
 .zslide{position:absolute; left:0; top:0; width:566px; opacity:0; transform:translateY(-18px); transition:opacity .3s ease, transform .3s ease; pointer-events:none}
 /* la nuova entra solo quando la vecchia e' uscita: le due non si sovrappongono mai */
@@ -1111,18 +1118,18 @@ html,body{overscroll-behavior:none}
 .zriga{display:flex; align-items:center; gap:26px; margin-top:22px; position:relative; z-index:3}
 .zdots{display:flex; gap:10px; flex:none}
 .zdots i{width:16px; height:16px; border-radius:999px; background:rgba(255,255,255,.18); transition:width .5s, background .5s; cursor:pointer}
-.zdots i.on{width:54px; background:var(--c, #e6c65c)}
+.zdots i.on{width:54px; background:var(--c, #dcb3cd)}
 .ztre{display:flex; gap:10px; margin-left:auto}
 .ztre span{font-size:21px; font-weight:700; padding:10px 17px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); color:rgba(255,255,255,.88); white-space:nowrap}
-.ztre span b{color:#e6c65c}
+.ztre span b{color:#dcb3cd}
 .zcaps{position:absolute; right:-46px; top:46px; width:430px; height:430px; z-index:4; animation:zgalla 6s ease-in-out infinite alternate}
 @keyframes zgalla{from{transform:translateY(-8px)} to{transform:translateY(10px)}}
 .zcaps .alone{position:absolute; inset:30px; border-radius:50%; background:radial-gradient(circle, rgba(226,189,212,.34), rgba(122,73,108,.14) 55%, transparent 70%)}
-.zcaps .cer{position:absolute; border-radius:50%; border:2px solid rgba(230,198,92,.38)}
-.zcaps .c1{inset:22px} .zcaps .c2{inset:68px; border-color:rgba(226,189,212,.3)} .zcaps .c3{inset:-10px; border-color:rgba(230,198,92,.16); border-style:dashed; animation:zruota 60s linear infinite}
+.zcaps .cer{position:absolute; border-radius:50%; border:2px solid rgba(201,155,187,.38)}
+.zcaps .c1{inset:22px} .zcaps .c2{inset:68px; border-color:rgba(226,189,212,.3)} .zcaps .c3{inset:-10px; border-color:rgba(201,155,187,.16); border-style:dashed; animation:zruota 60s linear infinite}
 @keyframes zruota{to{transform:rotate(360deg)}}
 .zcaps svg{position:absolute; left:28px; top:108px; width:376px}
-.zcaps .didas{position:absolute; left:0; right:0; bottom:-6px; text-align:center; font-size:15px; font-weight:800; letter-spacing:.34em; color:rgba(243,220,138,.75)}
+.zcaps .didas{position:absolute; left:0; right:0; bottom:-6px; text-align:center; font-size:15px; font-weight:800; letter-spacing:.34em; color:rgba(201,155,187,.75)}
 .zorb{position:absolute; font-size:20px; font-weight:800; padding:9px 16px; border-radius:999px; background:rgba(16,12,20,.9);
   border:1.5px solid var(--c); color:#fff; box-shadow:0 0 26px -6px var(--c); white-space:nowrap; animation:zbob 4s ease-in-out infinite alternate}
 .zorb i{display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--c); margin-right:9px; vertical-align:1px; box-shadow:0 0 12px var(--c)}
@@ -1153,12 +1160,12 @@ html,body{overscroll-behavior:none}
 .zdir .live{flex:none; display:flex; align-items:center; gap:10px; font-size:17px; font-weight:800; letter-spacing:.18em; color:#ff9fb0}
 .zdir .live i{width:12px; height:12px; border-radius:50%; background:#ff5f7a; animation:zpolso2 1.4s ease-out infinite}
 @keyframes zpolso2{0%{box-shadow:0 0 0 0 rgba(255,95,122,.7)} 100%{box-shadow:0 0 0 12px rgba(255,95,122,0)}}
-.zdir.prima .live{color:#f3dc8a} .zdir.prima .live i{background:#e6c65c; animation-name:zpolso}
+.zdir.prima .live{color:#f0d9e8} .zdir.prima .live i{background:#dcb3cd; animation-name:zpolso}
 .znastro{flex:1; min-width:0; overflow:hidden; -webkit-mask-image:linear-gradient(90deg, transparent, #000 7%, #000 90%, transparent); mask-image:linear-gradient(90deg, transparent, #000 7%, #000 90%, transparent)}
-.znastro div{display:inline-block; white-space:nowrap; font-size:25px; font-weight:700; color:#f3dc8a; animation:zscorri 30s linear infinite}
+.znastro div{display:inline-block; white-space:nowrap; font-size:25px; font-weight:700; color:#f0d9e8; animation:zscorri 30s linear infinite}
 .znastro em{font-style:normal; color:rgba(255,255,255,.3); margin:0 16px}
 @keyframes zscorri{from{transform:translateX(0)} to{transform:translateX(-50%)}}
-.zdir .conto{flex:none; font-size:19px; font-weight:800; padding:8px 15px; border-radius:999px; background:rgba(230,198,92,.14); color:#f3dc8a; border:1px solid rgba(230,198,92,.4)}
+.zdir .conto{flex:none; font-size:19px; font-weight:800; padding:8px 15px; border-radius:999px; background:rgba(201,155,187,.14); color:#f0d9e8; border:1px solid rgba(201,155,187,.4)}
 .zdir .conto:empty{display:none}
 
 /* ── l'invito ── */
@@ -1219,8 +1226,8 @@ html,body{overscroll-behavior:none}
 .zfz .e{font-size:42px; line-height:1.1}
 .zfz .n{font-size:23px; font-weight:800; margin-top:8px}
 .zfz .s{font-size:18px; color:rgba(255,255,255,.65); margin-top:4px; line-height:1.3}
-.znasce{margin-top:24px; border-radius:32px; padding:26px 30px; background:linear-gradient(135deg, rgba(230,198,92,.16), rgba(122,73,108,.18)); border:1.5px solid rgba(230,198,92,.45)}
-.znasce .k{font-size:20px; font-weight:800; letter-spacing:.2em; color:#f3dc8a}
+.znasce{margin-top:24px; border-radius:32px; padding:26px 30px; background:linear-gradient(135deg, rgba(201,155,187,.16), rgba(122,73,108,.18)); border:1.5px solid rgba(201,155,187,.45)}
+.znasce .k{font-size:20px; font-weight:800; letter-spacing:.2em; color:#f0d9e8}
 .znasce .p{font-size:26px; color:rgba(255,255,255,.82); margin-top:10px; line-height:1.35}
 .znasce .nm{font-size:60px; font-weight:800; letter-spacing:-.025em; margin-top:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .znasce .ct{font-size:21px; color:rgba(255,255,255,.55); margin-top:4px}
@@ -1246,7 +1253,7 @@ html,body{overscroll-behavior:none}
 .zr-t .t{font-size:84px; font-weight:800; letter-spacing:-.035em; margin-top:16px}
 .zr-t .d{font-size:30px; color:rgba(255,255,255,.7); margin:16px auto 0; max-width:780px; line-height:1.35}
 .zsfera{position:absolute; left:50%; margin-left:-350px; top:29%; width:700px; height:700px}
-.zsfera .o1{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, rgba(230,198,92,.20), rgba(226,189,212,.12) 45%, transparent 70%)}
+.zsfera .o1{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, rgba(201,155,187,.20), rgba(226,189,212,.12) 45%, transparent 70%)}
 .zsfera .o2{position:absolute; inset:110px; border-radius:50%; background:radial-gradient(circle at 40% 35%, #f6dcea, #c991b6 45%, #7a496c 85%);
   box-shadow:0 0 120px rgba(226,189,212,.5), inset 0 -30px 60px rgba(60,20,50,.5); transform:scale(.62)}
 .zsfera .o3{position:absolute; inset:70px; border-radius:50%; border:3px solid rgba(255,255,255,.12)}
@@ -1259,7 +1266,7 @@ html,body{overscroll-behavior:none}
 .zfasi span.on{background:rgba(226,189,212,.18); border-color:#e2bdd4; color:#fff}
 .zdopo{position:absolute; left:64px; right:64px; bottom:4.4%; border-radius:36px; padding:34px 36px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12)}
 .zdopo .p{font-size:31px; line-height:1.38; color:rgba(255,255,255,.86)}
-.zdopo .p b{color:#f3dc8a}
+.zdopo .p b{color:#f0d9e8}
 .zdopo .row{display:flex; gap:18px; margin-top:26px}
 .btnp{flex:1; height:110px; border-radius:32px; display:flex; align-items:center; justify-content:center; font-size:36px; font-weight:800; cursor:pointer;
   background:linear-gradient(120deg,#b685a8,#8a5579 55%,#6d3f60); box-shadow:0 20px 40px -20px rgba(169,119,154,.9)}
@@ -1270,14 +1277,14 @@ html,body{overscroll-behavior:none}
 .zprog{position:absolute; top:3.4%; left:64px; right:64px; z-index:16}
 .zprog .barre{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
 .zprog .barre i{height:12px; border-radius:999px; background:rgba(255,255,255,.12); transition:background .4s}
-.zprog .barre i.fatto{background:#e6c65c} .zprog .barre i.now{background:linear-gradient(90deg,#e6c65c,#e2bdd4)}
+.zprog .barre i.fatto{background:#dcb3cd} .zprog .barre i.now{background:linear-gradient(90deg,#dcb3cd,#e2bdd4)}
 .zprog .zrg{display:flex; justify-content:space-between; align-items:center; margin-top:22px; min-height:62px}
 .zprog .ps{font-size:22px; font-weight:800; letter-spacing:.2em; color:rgba(255,255,255,.6)}
 .zciao{display:inline-flex; align-items:center; gap:12px; font-size:24px; font-weight:800; padding:8px 20px 8px 8px; border-radius:999px; cursor:pointer;
   background:rgba(95,208,138,.12); border:1.5px solid rgba(95,208,138,.5)}
 .zciao i{width:46px; height:46px; border-radius:50%; background:#5fd08a; color:#0c2a18; display:flex; align-items:center; justify-content:center; font-style:normal; font-size:22px}
 .zciao u{text-decoration:none; color:rgba(255,255,255,.66); font-weight:700}
-.zciao.nuovo{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.2)} .zciao.nuovo i{background:#e6c65c; color:#2a1a10}
+.zciao.nuovo{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.2)} .zciao.nuovo i{background:#dcb3cd; color:#2b1526}
 .zesci{font-size:24px; font-weight:800; padding:12px 24px; border-radius:999px; background:rgba(255,255,255,.06); border:2px solid rgba(255,255,255,.16); cursor:pointer}
 .form .fhead{top:10.2%; left:64px; right:64px; height:auto; text-align:left}
 .form .q{font-size:84px; letter-spacing:-.04em; line-height:1.02; margin-top:0}
@@ -1288,7 +1295,7 @@ html,body{overscroll-behavior:none}
 .form .navrow{left:64px; right:64px}
 .form .qrecap .rc{font-size:22px; padding:10px 18px; border-radius:999px}
 .form .qrecap .rc em{font-size:15px}
-.form.ultimo #fnext{background:linear-gradient(120deg,#e9cf73,#d4a43a); color:#2a1a10; box-shadow:0 22px 46px -22px #e6c65c; font-size:40px}
+.form.ultimo #fnext{background:linear-gradient(120deg,#fbeff6,#b985a8); color:#2b1526; box-shadow:0 22px 46px -22px #dcb3cd; font-size:40px}
 /* il passo 2: quattro macchinari a due a due, e «niente allenamento» largo */
 .opts.att4{grid-template-columns:1fr 1fr; grid-auto-rows:300px; gap:24px}
 .opts.att4 .opt{flex-direction:column; align-items:flex-start; justify-content:flex-start; padding:32px; border-radius:38px; gap:0;
@@ -1318,7 +1325,7 @@ html,body{overscroll-behavior:none}
 .zum5{display:grid; grid-template-columns:repeat(5,1fr); gap:14px}
 .zum{height:170px; border-radius:30px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; cursor:pointer; background:rgba(255,255,255,.05); border:2px solid rgba(255,255,255,.14)}
 .zum .e{font-size:60px; line-height:1.1} .zum .n{font-size:23px; font-weight:800}
-.zum.sel{background:rgba(230,198,92,.14); border-color:#e6c65c; box-shadow:0 0 0 6px rgba(230,198,92,.16)}
+.zum.sel{background:rgba(201,155,187,.14); border-color:#dcb3cd; box-shadow:0 0 0 6px rgba(201,155,187,.16)}
 .zpress{border-radius:30px; padding:20px 24px 22px; background:rgba(255,255,255,.04); border:1.5px dashed rgba(255,255,255,.22)}
 .zpress .k{font-size:25px; font-weight:800}
 .zpress .k small{font-size:20px; color:rgba(255,255,255,.55); font-weight:600; margin-left:10px}
@@ -1326,17 +1333,17 @@ html,body{overscroll-behavior:none}
 .zpress.due .sg{grid-template-columns:repeat(2,1fr)}
 .zpress .sg span{font-size:25px; font-weight:800; padding:16px 0; text-align:center; border-radius:20px; cursor:pointer; background:rgba(255,255,255,.06); border:1.5px solid rgba(255,255,255,.16)}
 .zpress .sg span.on{background:rgba(226,189,212,.2); border-color:#e2bdd4}
-.zpress.chiedi{border-style:solid; border-color:rgba(230,198,92,.55)}
+.zpress.chiedi{border-style:solid; border-color:rgba(201,155,187,.55)}
 
 /* ══ FATTO ══ */
 .zfatto{padding:120px 64px 40px; display:flex; flex-direction:column; gap:26px}
 .zfatto .okk{text-align:center}
-.zfatto .spunta{width:160px; height:160px; border-radius:50%; margin:0 auto; display:flex; align-items:center; justify-content:center; font-size:86px; font-weight:800; color:#2a1a10;
-  background:linear-gradient(140deg,#f7e3a0,#d4a43a); box-shadow:0 0 0 18px rgba(230,198,92,.14), 0 0 80px rgba(230,198,92,.5); animation:pop .7s cubic-bezier(.22,1.4,.36,1) both}
+.zfatto .spunta{width:160px; height:160px; border-radius:50%; margin:0 auto; display:flex; align-items:center; justify-content:center; font-size:86px; font-weight:800; color:#2b1526;
+  background:linear-gradient(140deg,#fbeff6,#b985a8); box-shadow:0 0 0 18px rgba(201,155,187,.14), 0 0 80px rgba(201,155,187,.5); animation:pop .7s cubic-bezier(.22,1.4,.36,1) both}
 .zfatto .okk .t{font-size:96px; font-weight:800; letter-spacing:-.04em; margin-top:36px; line-height:1.05}
 .zfatto .tuo{border-radius:40px; padding:34px 36px 38px; text-align:center; margin-top:14px;
-  background:linear-gradient(160deg, rgba(122,73,108,.36), rgba(20,16,24,.9)); border:2px solid rgba(230,198,92,.5); box-shadow:0 30px 70px -30px rgba(230,198,92,.5)}
-.zfatto .tuo .k{font-size:21px; font-weight:800; letter-spacing:.24em; color:#f3dc8a}
+  background:linear-gradient(160deg, rgba(122,73,108,.36), rgba(20,16,24,.9)); border:2px solid rgba(201,155,187,.5); box-shadow:0 30px 70px -30px rgba(201,155,187,.5)}
+.zfatto .tuo .k{font-size:21px; font-weight:800; letter-spacing:.24em; color:#f0d9e8}
 .zfatto .tuo .nm{font-size:80px; font-weight:800; letter-spacing:-.035em; margin-top:14px; line-height:1.05}
 .zfatto .tuo .ct{font-size:25px; color:rgba(255,255,255,.64); margin-top:12px}
 .zacc{display:flex; justify-content:center; gap:12px; margin-top:24px; flex-wrap:wrap}
@@ -1393,14 +1400,14 @@ html,body{overscroll-behavior:none}
 .zit1{font-size:72px; font-weight:800; letter-spacing:-.035em; line-height:1.02; margin-top:8px}
 .zis{font-size:27px; color:rgba(255,255,255,.62); margin-top:10px; font-weight:600}
 .zip{font-size:32px; line-height:1.42; color:rgba(255,255,255,.88); margin-top:34px}
-.zip b{color:#f3dc8a}
+.zip b{color:#f0d9e8}
 .zi2{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:30px}
 .zi2 div{border-radius:28px; padding:24px 26px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12)}
 .zi2 b{display:block; font-size:19px; letter-spacing:.18em; color:var(--c)}
 .zi2 span{display:block; font-size:26px; line-height:1.38; margin-top:10px; color:rgba(255,255,255,.88)}
 .zi2 span b{display:inline; font-size:inherit; letter-spacing:0; color:#fff}
 .zigrid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:30px}
-.zit{--c:#e6c65c; position:relative; border-radius:28px; padding:22px 20px 24px; cursor:pointer;
+.zit{--c:#dcb3cd; position:relative; border-radius:28px; padding:22px 20px 24px; cursor:pointer;
   background:linear-gradient(160deg, color-mix(in srgb, var(--c) 20%, #17121c), #141018 75%); border:2px solid color-mix(in srgb, var(--c) 60%, transparent)}
 .zit:active{filter:brightness(1.25)}
 .zit .e{display:inline-block; font-size:52px; line-height:1.1}
@@ -1410,8 +1417,8 @@ html,body{overscroll-behavior:none}
 .zirig{display:flex; flex-direction:column; gap:12px; margin-top:28px}
 .zirig div{display:flex; align-items:center; gap:20px; font-size:28px; font-weight:700; padding:18px 22px; border-radius:24px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1)}
 .zirig span{font-size:38px; width:56px; text-align:center}
-.ziex{margin-top:28px; border-radius:30px; padding:24px 28px; background:linear-gradient(135deg, rgba(230,198,92,.16), rgba(122,73,108,.18)); border:1.5px solid rgba(230,198,92,.45)}
-.ziex small{display:block; font-size:19px; font-weight:800; letter-spacing:.2em; color:#f3dc8a}
+.ziex{margin-top:28px; border-radius:30px; padding:24px 28px; background:linear-gradient(135deg, rgba(201,155,187,.16), rgba(122,73,108,.18)); border:1.5px solid rgba(201,155,187,.45)}
+.ziex small{display:block; font-size:19px; font-weight:800; letter-spacing:.2em; color:#f0d9e8}
 .ziex b{display:block; font-size:52px; font-weight:800; letter-spacing:-.025em; margin-top:8px}
 .ziex span{display:block; font-size:23px; color:rgba(255,255,255,.7); margin-top:6px}
 .zipie{display:flex; gap:18px; padding:26px 48px 40px}
@@ -1449,24 +1456,24 @@ html,body{overscroll-behavior:none}
 .zcl{font-size:28px; font-weight:800; letter-spacing:-.01em}
 .zcl small{font-size:20px; color:rgba(255,255,255,.5); font-weight:600; margin-left:10px}
 .zcch{display:flex; flex-wrap:wrap; gap:12px; margin-top:12px}
-.zcc{--cc:#e6c65c; display:inline-flex; align-items:center; gap:8px; font-size:25px; font-weight:800; padding:15px 22px; border-radius:999px; cursor:pointer;
+.zcc{--cc:#dcb3cd; display:inline-flex; align-items:center; gap:8px; font-size:25px; font-weight:800; padding:15px 22px; border-radius:999px; cursor:pointer;
   background:rgba(255,255,255,.06); border:2px solid rgba(255,255,255,.16); transition:all .2s}
 .zcc:active{transform:scale(.96)}
 .zcc.on{background:color-mix(in srgb, var(--cc) 22%, transparent); border-color:var(--cc); box-shadow:0 0 0 4px color-mix(in srgb, var(--cc) 18%, transparent)}
-.zcc i{font-style:normal; width:32px; height:32px; border-radius:50%; background:#e6c65c; color:#2a1a10; display:inline-flex; align-items:center; justify-content:center; font-size:19px}
+.zcc i{font-style:normal; width:32px; height:32px; border-radius:50%; background:#dcb3cd; color:#2b1526; display:inline-flex; align-items:center; justify-content:center; font-size:19px}
 .zcc b{font-size:18px; letter-spacing:.1em; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.1); color:rgba(255,255,255,.7)}
 .zcc.on b{background:var(--cc); color:#1a1220}
 .zcres{margin-top:auto; border-radius:34px; padding:24px 30px 26px; text-align:center;
-  background:linear-gradient(160deg, rgba(122,73,108,.38), rgba(20,16,24,.92)); border:2px solid rgba(230,198,92,.55); box-shadow:0 30px 70px -30px rgba(230,198,92,.5)}
+  background:linear-gradient(160deg, rgba(122,73,108,.38), rgba(20,16,24,.92)); border:2px solid rgba(201,155,187,.55); box-shadow:0 30px 70px -30px rgba(201,155,187,.5)}
 .zcres.nuovo{animation:zcnuovo .7s cubic-bezier(.22,1,.36,1)}
-@keyframes zcnuovo{0%{transform:scale(.97); box-shadow:0 0 0 0 rgba(230,198,92,.7)} 100%{transform:none; box-shadow:0 30px 70px -30px rgba(230,198,92,.5)}}
-.zcres .k{font-size:20px; font-weight:800; letter-spacing:.24em; color:#f3dc8a}
+@keyframes zcnuovo{0%{transform:scale(.97); box-shadow:0 0 0 0 rgba(201,155,187,.7)} 100%{transform:none; box-shadow:0 30px 70px -30px rgba(201,155,187,.5)}}
+.zcres .k{font-size:20px; font-weight:800; letter-spacing:.24em; color:#f0d9e8}
 .zcres .nm{font-size:66px; font-weight:800; letter-spacing:-.03em; margin-top:8px; line-height:1.05; white-space:nowrap}
 .zcres .ct{font-size:23px; color:rgba(255,255,255,.64); margin-top:8px}
 .zcacc{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:14px}
 .zcacc span{font-size:21px; font-weight:800; padding:8px 15px; border-radius:999px; border:1.5px solid var(--c); background:color-mix(in srgb, var(--c) 16%, transparent)}
 .zcomp .zcta2{margin-top:22px}
-.dprima{font-size:24px; color:#f3dc8a; margin-top:12px; line-height:1.4}
+.dprima{font-size:24px; color:#f0d9e8; margin-top:12px; line-height:1.4}
 .dprima:empty{display:none}
 /* le carte delle domande dal passo 4 in poi: la stessa forma del passo 2 */
 .opts.att4.carte{grid-auto-rows:270px; gap:22px}
@@ -1481,8 +1488,8 @@ html,body{overscroll-behavior:none}
 /* la pagina del bisogno: il protocollo d'esempio porta a «Componi il tuo» */
 .znasce.tocca2{cursor:pointer; position:relative}
 .znasce.tocca2:active{filter:brightness(1.2)}
-.znasce .zcgo{display:flex; align-items:center; gap:14px; margin-top:10px; font-size:25px; font-weight:800; color:#f3dc8a}
-.znasce .zcgo .zpast{margin-left:auto; background:#e6c65c; color:#2a1a10; border:none}
+.znasce .zcgo{display:flex; align-items:center; gap:14px; margin-top:10px; font-size:25px; font-weight:800; color:#f0d9e8}
+.znasce .zcgo .zpast{margin-left:auto; background:#dcb3cd; color:#2b1526; border:none}
 
 /* ══════════════════════════════════════════════════════════════
    v183 · I COLORI DEL MARCHIO
@@ -1567,7 +1574,7 @@ html,body{overscroll-behavior:none}
 /* le luci del fondo: la sfumatura e' gia' nel disegno, niente sfocatura */
 .aurora i{filter:none; will-change:transform}
 .a1{background:radial-gradient(closest-side, #7a496c 0%, rgba(122,73,108,.55) 45%, rgba(122,73,108,0) 100%); width:1180px; height:1180px; left:-320px; top:-2%}
-.a2{background:radial-gradient(closest-side, #d4af37 0%, rgba(212,175,55,.5) 45%, rgba(212,175,55,0) 100%); width:1000px; height:1000px}
+.a2{background:radial-gradient(closest-side, #c99bbb 0%, rgba(201,155,187,.5) 45%, rgba(201,155,187,0) 100%); width:1000px; height:1000px}
 .a3{background:radial-gradient(closest-side, #4a2b42 0%, rgba(74,43,66,.55) 45%, rgba(74,43,66,0) 100%); width:1080px; height:1080px}
 .a4{background:radial-gradient(closest-side, #2f7d99 0%, rgba(47,125,153,.5) 45%, rgba(47,125,153,0) 100%); width:860px; height:860px}
 .a2{background:radial-gradient(closest-side, #b98aad 0%, rgba(185,138,173,.5) 45%, rgba(185,138,173,0) 100%)}
@@ -1589,7 +1596,7 @@ html,body{overscroll-behavior:none}
 .zgancio i, .zdir .live i, .zcta .vai{animation:none}
 .zgancio i::after, .zdir .live i::after, .zcta .vai::after{content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
   animation:zAnello 1.6s ease-out infinite; will-change:transform, opacity}
-.zgancio i::after{background:rgba(230,198,92,.7)}
+.zgancio i::after{background:rgba(201,155,187,.7)}
 .zdir .live i::after{background:rgba(255,95,122,.7); animation-duration:1.4s}
 .zcta .vai::after{border:3px solid rgba(255,255,255,.6)}
 @keyframes zAnello{0%{transform:scale(1); opacity:.9} 100%{transform:scale(2.4); opacity:0}}
@@ -1687,6 +1694,134 @@ html:not([data-scena="idle"]) .zn-appesa, html:not([data-scena="idle"]) .zn-volo
 .opdett.on{display:block}
 .opchiudi{padding:0 56px 22px}
 .opchiudi button{font-family:inherit; font-weight:700; font-size:24px; line-height:1; color:#e2bdd4; background:rgba(255,255,255,.06); border:1.5px solid rgba(255,255,255,.16); border-radius:999px; padding:16px 24px; cursor:pointer}
+
+
+
+
+/*§vetrina*/
+/* ══════════════════════════════════════════════════════════════
+   v208 · IL MARCHIO ZENITH FITNESS LAB
+   Il modello e' la gift card definitiva: il prugna che scende dall'alto
+   sul nero, la doppia cornice sottile, il carattere largo di «FITNESS
+   LAB», il disegno a linea. Le regole:
+   · un colore solo, il prugna, in tutte le sue gradazioni (prugna, malva,
+     rosa, perla). Cio' che e' scelto e' PIENO di prugna, non contornato;
+   · l'oro solo dove si vince qualcosa (premi, sedute omaggio);
+   · i quattro colori dei macchinari restano: sono quelli dell'agenda;
+   · Mic (Michroma) per quello che dice il marchio: etichette, numeri, nome
+     del protocollo, inviti. Le domande e le spiegazioni restano in Jak;
+   · niente aloni al neon: luce dall'alto, bordi sottili.
+   ══════════════════════════════════════════════════════════════ */
+:root{--mic:ZIcone, Mic, Jak, sans-serif; --rosa:#dcb3cd; --perla:#f0d9e8; --filo:rgba(220,179,205,.26); --pieno:linear-gradient(150deg,#9a6489,#6b3d5e 60%,#54304a)}
+/* il fondo: la luce prugna scende dall'alto, come sulla gift card */
+#tot{background:#141414 radial-gradient(1150px 980px at 50% -9%, #4d2f45 0%, #3a2435 32%, #251a23 64%, rgba(20,20,20,0) 100%) no-repeat}
+.vign{background:radial-gradient(130% 92% at 50% 26%, transparent 46%, rgba(16,14,16,.72) 100%)}
+.weave{opacity:.5}
+.a1{opacity:.2}
+.a2{opacity:.05} .a4{opacity:.03} .raggio{opacity:.45}
+.a3{opacity:.34}
+/* ── il carattere del marchio ── */
+.head .ente, .zgancio, .zcaps .didas, .zdir .live, .zprog .ps, .zscopri .lab, .zscopri .sez, .zmom .q, .znasce .k, .zanche em, .zr-t .k, .zcomp .lab, .zcres .k,
+.zfatto .tuo .k, .zfilo b, .zik, .zi2 b, .ziex small, .rc em, .rgk, .perte em, .mac .mfz .pk-t, .zcaps .didas, .fld .et, .ctema{font-family:var(--mic); font-weight:400}
+.head .ente{font-size:15px; letter-spacing:.3em; color:rgba(240,217,232,.72)}
+.zgancio{font-size:17px; letter-spacing:.16em; padding:14px 24px 14px 22px; background:rgba(201,155,187,.12); border-color:rgba(220,179,205,.38); color:var(--perla)}
+.zcaps .didas{font-size:12.5px; letter-spacing:.26em; color:rgba(240,217,232,.75)}
+.zdir .live{font-size:14px; letter-spacing:.1em; color:var(--perla)} .zdir .live i{background:var(--rosa)} .zdir .live i::after{background:rgba(220,179,205,.6)}
+.zprog .ps{font-size:18px; letter-spacing:.14em; color:rgba(240,217,232,.8)}
+.zscopri .lab, .zcomp .lab{font-size:18px; letter-spacing:.16em}
+.zscopri .sez{font-size:15.5px; letter-spacing:.18em; color:rgba(240,217,232,.62)}
+.zmom .q{font-size:15.5px; letter-spacing:.14em}
+.znasce .k, .zcres .k, .zfatto .tuo .k{font-size:17px; letter-spacing:.18em; color:var(--rosa)}
+.zanche em{font-size:14px; letter-spacing:.14em; color:rgba(240,217,232,.6)}
+.zr-t .k{font-size:19px; letter-spacing:.24em}
+.zfilo b, .zi2 b{font-size:15.5px; letter-spacing:.12em}
+.zik{font-size:17px; letter-spacing:.16em} .ziex small{font-size:15.5px; letter-spacing:.15em}
+.form .qrecap .rc em{font-size:12.5px; letter-spacing:.08em; color:rgba(220,179,205,.95)}
+/* il nome del protocollo: la firma di Zenith */
+.znasce .nm, .zcres .nm, .zfatto .tuo .nm, .ziex b, .targa .nom{font-family:var(--mic); font-weight:400; letter-spacing:-.01em}
+.znasce .nm{font-size:46px; line-height:1.25; margin-top:12px} .zcres .nm{font-size:50px; line-height:1.25} .zfatto .tuo .nm{font-size:60px; line-height:1.16; text-wrap:balance} .ziex b{font-size:40px; line-height:1.2}
+.gold{background:linear-gradient(95deg,#fff 0%, var(--perla) 45%, #d3a5c5 100%); -webkit-background-clip:text; background-clip:text}
+/* gli inviti */
+.zcta .t1, .zcta2 .t1, .btnp, .zipie .zigo, .nav.next{font-family:var(--mic); font-weight:400; letter-spacing:0}
+.zcta .t1{font-size:51px; line-height:1.15} .zcta2 .t1{font-size:41px; line-height:1.15} .btnp{font-size:28px} .zipie .zigo{font-size:31px} .nav.next{font-size:25px}
+.zcta .t2, .zcta2 .t2{margin-top:8px}
+.zcta, .zcta2, .btnp, .zipie .zigo, .nav.next{border-radius:26px; background:linear-gradient(115deg,#a9779a,#7a496c 58%,#5f3553); box-shadow:0 26px 50px -30px #7a496c, inset 0 0 0 1.5px rgba(240,217,232,.34)}
+.zcta{border-radius:30px} .zcta .mano{background:rgba(20,12,18,.24)}
+.zcta .vai, .zcta2 .vai{color:#6b3d5e}
+.form.ultimo #fnext{font-size:32px; background:linear-gradient(120deg,#fff,#f0d9e8 55%,#dcb3cd); color:#3d2036; box-shadow:0 26px 50px -30px #dcb3cd}
+.nav, .btns, .zipie .zich{border-radius:26px}
+/* ── le carte: luce dall'alto, bordo sottile; scelta = piena di prugna ── */
+.zbis, .zit, .opts.att4 .opt, .zfz, .zob{border-radius:24px; border:1.5px solid color-mix(in srgb, var(--c, var(--fc)) 34%, rgba(255,255,255,.06)); box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  background:linear-gradient(168deg, color-mix(in srgb, var(--c, var(--fc)) 20%, #211a20), #18141a 78%)}
+.zfz{background:linear-gradient(168deg, color-mix(in srgb, var(--fc) 18%, #211a20), #18141a 78%); border-color:color-mix(in srgb, var(--fc) 34%, rgba(255,255,255,.06))}
+.zbis .ic{width:76px; height:76px; margin:-2px 0 0 -4px; background:none; border:0; box-shadow:none; justify-content:flex-start; color:color-mix(in srgb, var(--c) 55%, #fff)}
+.zbis .ic svg{width:70px; height:70px; stroke-width:2.4}
+.zbis .n{margin-top:26px}
+.zbis .zpast{width:44px; height:44px; background:none; border-color:color-mix(in srgb, var(--c) 45%, transparent); color:var(--perla)}
+.zbis.acceso{transform:scale(1.03); background:var(--pieno); border-color:rgba(240,217,232,.7); box-shadow:0 26px 54px -28px #7a496c}
+.zbis.acceso .ic{color:#fff} .zbis.acceso .s{color:rgba(255,255,255,.86)} .zbis.acceso .zpast{background:#fff; color:#6b3d5e; border-color:#fff}
+.zbis.acceso::before{display:none}
+.zbigic{width:104px; height:104px; background:none; border:0; box-shadow:none; justify-content:flex-start; color:var(--perla)} .zbigic svg{width:100px; height:100px; stroke-width:2.2}
+.zscopri .lab{margin-top:18px}
+.zmom, .zfilo div, .zi2 div, .zirig div, .zfatto .chiama, .zsec, .zdir, .zdopo, .zattesa{border-radius:22px; border:1.5px solid var(--filo); background:rgba(240,217,232,.045)}
+.znasce, .zcres, .zfatto .tuo, .ziex{position:relative; border-radius:26px; border:1.5px solid rgba(220,179,205,.5); box-shadow:none; outline:1px solid rgba(220,179,205,.26); outline-offset:-11px;
+  background:radial-gradient(120% 130% at 50% -20%, rgba(122,73,108,.72), rgba(42,25,38,.75) 62%, rgba(24,18,24,.8))}
+.znasce{padding:32px 34px} .ziex{padding:30px 34px}
+.zcc{border-radius:16px; border-width:1.5px; border-color:var(--filo); background:rgba(240,217,232,.045); font-weight:700}
+.zcc.on{background:var(--pieno); border-color:rgba(240,217,232,.62); box-shadow:none}
+.zcc.on b{background:rgba(255,255,255,.92); color:#54304a} .zcc i{background:#fff; color:#54304a}
+.zacc span, .zcacc span, .zorb{border-width:1.5px; border-color:color-mix(in srgb, var(--c) 50%, transparent); background:rgba(24,18,24,.72); box-shadow:none; font-weight:700}
+.zorb{background:rgba(24,17,23,.94)} .zorb i{box-shadow:none}
+.zind, .zesci, .ztre span, .zanche span, .zcome span, .zfasi span{background:rgba(240,217,232,.055); border-color:var(--filo)}
+.ziic{border-width:1.5px; background:linear-gradient(160deg, color-mix(in srgb, var(--c) 26%, #241b22), #1a141a); color:color-mix(in srgb, var(--c) 45%, #fff)}
+.zicard{background:linear-gradient(172deg,#3a2333, #1a141a 46%); border:1.5px solid rgba(220,179,205,.5); border-radius:36px}
+.zit .e, .zfz .e{color:color-mix(in srgb, var(--c, var(--fc)) 45%, #fff)}
+.zip b{color:var(--perla)}
+/* le carte delle domande */
+.opts.att4 .opt .oi{background:none; justify-content:flex-start; color:color-mix(in srgb, var(--c) 62%, #fff); font-size:62px; width:76px; height:70px; line-height:1}
+.opts.att4.carte .opt .oi{font-size:58px; height:64px}
+.opts.att4 .opt.sel{background:var(--pieno); border-color:rgba(240,217,232,.75); box-shadow:none}
+.opts.att4 .opt.sel .oi{color:#fff; background:none; border:0} .opts.att4 .opt.sel .od{color:rgba(255,255,255,.86)}
+.opts.att4 .opt .ck{background:#fff; color:#6b3d5e}
+/* i macchinari scelti restano del loro colore: e' quello dell'agenda */
+.zprog .barre i{height:7px; background:rgba(240,217,232,.14)} .zprog .barre i.fatto{background:var(--rosa)} .zprog .barre i.now{background:linear-gradient(90deg,#fff,var(--rosa))}
+.zciao, .zciao.nuovo{background:rgba(201,155,187,.14); border-color:rgba(220,179,205,.42)} .zciao i, .zciao.nuovo i{background:var(--perla); color:#54304a}
+.zchip, .zquick{border-radius:18px} .zchip.on, .zquick.on{background:var(--pieno); border-color:rgba(240,217,232,.7)} .zn{background:#fff; color:#6b3d5e}
+.bodyfig .bz.on rect{fill:#e3b9d2}
+.fld.act{border-color:var(--rosa)}
+/* la schermata finale: un segno solo, bianco su prugna */
+.zfatto .spunta{color:#fff; background:var(--pieno); box-shadow:0 0 0 1.5px rgba(240,217,232,.75), 0 0 0 16px rgba(201,155,187,.13)}
+.zfatto .okk .t{font-weight:700}
+/* l'oro resta oro, ma quello della gift card */
+.zcart{border-radius:14px; background:linear-gradient(95deg,#f0d489,#d9b45a); box-shadow:none; font-weight:700}
+/* il carattere largo e' sottile: dove deve leggersi da lontano prende un filo di spessore */
+.zcta .t1, .zcta2 .t1, .btnp, .zipie .zigo, .nav.next, .zfatto .tuo .nm, .zcres .nm, .znasce .nm{-webkit-text-stroke:.7px currentColor; paint-order:stroke fill}
+.gold{-webkit-text-stroke:0}
+.zfatto .tuo .nm, .zcres .nm, .znasce .nm, .ziex b{-webkit-text-stroke:0; filter:none}
+.zcaps .didas, .zscopri .sez, .zscopri .lab, .zcomp .lab, .zmom .q, .zfilo b, .zdir .live, .zprog .ps, .zanche em{-webkit-text-stroke:.35px currentColor}
+/* chi ti segue: tondo prugna, con il filo del colore dell'operatore */
+.zfatto .chiama .avv{background:var(--pieno); color:#fff; box-shadow:0 0 0 3px #1d171c, 0 0 0 6px var(--oc,#dcb3cd); font-family:var(--mic); font-weight:400}
+/* le domande e «il tuo caso» */
+.qcard, .cbox, .ask .orbs, .crow, .foglio .mac, .rg{border-radius:22px}
+.ask .orbs{border-color:rgba(220,179,205,.5)}
+.foglio{background:linear-gradient(180deg,#33202e, #18131a 34%); border-top:1.5px solid rgba(220,179,205,.5); border-radius:36px 36px 0 0}
+.foglio .ft{font-family:var(--mic); font-weight:400; font-size:36px; letter-spacing:0}
+.key{background:rgba(240,217,232,.07)}
+/* i macchinari scelti si riempiono del LORO colore: e' quello dell'agenda */
+.opts.att4:not(.carte) .opt.sel:not([data-v="riposo"]){background:linear-gradient(150deg, color-mix(in srgb, var(--c) 66%, #1a141a), color-mix(in srgb, var(--c) 34%, #1a141a)); border-color:color-mix(in srgb, var(--c) 40%, #fff)}
+.zslide.t-d .sub{color:var(--rosa)}
+.match{flex:none; border-radius:22px; background:rgba(240,217,232,.05); border-color:var(--filo)} .match.uno{background:rgba(122,73,108,.2); border-color:rgba(220,179,205,.5)} .match.zero{border-color:rgba(220,179,205,.4); background:rgba(201,155,187,.07)} .match.zero .mn{background:rgba(201,155,187,.25); color:var(--perla)}
+.trov{border-width:1.5px; border-color:rgba(240,217,232,.6); border-radius:18px} .match.domanda{box-shadow:none; border-color:var(--rosa)}
+/* v208 · «Sei tu?» usciva dalla sua cornice e «Non sono io» finiva sotto la
+   tastiera. I tasti restano alti 124 punti: lo spazio viene dal vuoto in
+   fondo. In questo passo il riepilogo non c'e' ancora, quindi «Indietro»
+   e tastiera scendono, e il riquadro del nome non si schiaccia piu' */
+.connome .nwrap{gap:14px}
+.form .corpo.connome{bottom:20.4%}
+.form.sunome .navrow{top:80.8%}
+.qcard .qtema, .qcard .qm{font-family:var(--mic); font-weight:400; font-size:11.5px; letter-spacing:.1em}
+.key.go, .connome .nwrap .key.go{font-family:var(--mic); font-weight:400; font-size:25px}
+/*fine§vetrina*/
 </style>
 </head>
 <body>
@@ -1738,10 +1873,10 @@ html:not([data-scena="idle"]) .zn-appesa, html:not([data-scena="idle"]) .zn-volo
             <path d="M150 300 C250 330 380 322 470 290 L470 312 C380 342 250 348 150 322 Z" fill="url(#gbr)"/>
           </svg>
           <span class="didas">LA CAPSULA ZENITH</span>
-          <span class="zorb" style="--c:#5fd08a; left:214px; top:34px" onclick="event.stopPropagation(); apriInfo('gz')"><i></i>Gravità zero</span>
-          <span class="zorb" style="--c:#f5851f; left:14px; top:72px; animation-delay:-1.3s" onclick="event.stopPropagation(); apriInfo('calore')"><i></i>Calore</span>
+          <span class="zorb" style="--c:#a9a2d4; left:214px; top:34px" onclick="event.stopPropagation(); apriInfo('gz')"><i></i>Gravità zero</span>
+          <span class="zorb" style="--c:#e59aa0; left:14px; top:72px; animation-delay:-1.3s" onclick="event.stopPropagation(); apriInfo('calore')"><i></i>Calore</span>
           <span class="zorb" style="--c:#e2bdd4; left:224px; top:346px; animation-delay:-2.1s" onclick="event.stopPropagation(); apriInfo('airbag')"><i></i>Airbag a onde</span>
-          <span class="zorb" style="--c:#8fd3ec; left:36px; top:356px; animation-delay:-.6s" onclick="event.stopPropagation(); apriInfo('rulli')"><i></i>Rulli 4D</span>
+          <span class="zorb" style="--c:#c99bbb; left:36px; top:356px; animation-delay:-.6s" onclick="event.stopPropagation(); apriInfo('rulli')"><i></i>Rulli 4D</span>
         </div>
       </div>
 
@@ -1790,7 +1925,7 @@ html:not([data-scena="idle"]) .zn-appesa, html:not([data-scena="idle"]) .zn-volo
       <div class="zr-t"><div class="k">RESPIRA CON ZENITH</div><div class="t">Un minuto <span class="gold">per te.</span></div>
         <div class="d">Segui il cerchio: si apre quando inspiri, si chiude quando butti fuori l'aria.</div></div>
       <div class="zsfera" id="zsfera"><div class="o1"></div><div class="o3"></div>
-        <svg viewBox="0 0 620 620"><circle cx="310" cy="310" r="300" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/><circle id="zanello" cx="310" cy="310" r="300" fill="none" stroke="#e6c65c" stroke-width="10" stroke-linecap="round" stroke-dasharray="1885" stroke-dashoffset="1885"/></svg>
+        <svg viewBox="0 0 620 620"><circle cx="310" cy="310" r="300" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/><circle id="zanello" cx="310" cy="310" r="300" fill="none" stroke="#f0d9e8" stroke-width="10" stroke-linecap="round" stroke-dasharray="1885" stroke-dashoffset="1885"/></svg>
         <div class="o2" id="zpalla"></div>
         <div class="tx"><b id="zfase">Inspira</b><span id="zconta">1 · 4</span></div></div>
       <div class="zfasi" id="zfasi"><span class="on">Inspira 4″</span><span>Trattieni 2″</span><span>Espira 6″</span></div>
@@ -1887,9 +2022,9 @@ html:not([data-scena="idle"]) .zn-appesa, html:not([data-scena="idle"]) .zn-volo
         <div class="dgest" onclick="vaiAlGestionale()"><span class="dg-ic">▣</span><span class="dg-tx"><b>Apri il gestionale</b><small id="dgests">registra la seduta ed esegui il setup</small></span><span class="dg-go">›</span></div></div>
       <div class="chiama"><span class="avv" id="dav">Z</span><span><div class="t" id="dmsg"></div><div class="s">Siediti e respira: intanto la capsula si prepara per te.</div></span></div>
       <div class="zfilo">
-        <div style="--c:#7ecbe8"><b>ADESSO</b><span>Togli orologio e bracciali, svuota le tasche. Non serve cambiarti.</span></div>
+        <div style="--c:#a9a2d4"><b>ADESSO</b><span>Togli orologio e bracciali, svuota le tasche. Non serve cambiarti.</span></div>
         <div style="--c:#e2bdd4"><b>IN CAPSULA</b><span id="dmin">20 minuti di riposo. Lascia lavorare Zenith.</span></div>
-        <div style="--c:#88d9ae"><b>ALLA FINE</b><span>Un messaggio scritto per te, e quante sedute mancano al regalo.</span></div>
+        <div style="--c:#e8a2c0"><b>ALLA FINE</b><span>Un messaggio scritto per te, e quante sedute mancano al regalo.</span></div>
       </div>
       <div class="zpremio premibox" id="dpremi"></div>
       <div class="zattesa" onclick="apriRespira(true)"><span class="e">🌬️</span><span><b>Mentre aspetti: respira con Zenith</b><small>un minuto, qui davanti allo schermo</small></span><span class="zpast">›</span></div>
@@ -1959,8 +2094,8 @@ html:not([data-scena="idle"]) .zn-appesa, html:not([data-scena="idle"]) .zn-volo
   <div class="dbg" id="dbg"></div>
 </div></div>
 
-<script src="../motore.js?v=207.26.12.12"></script>
-<script src="../natale.js?v=207.26.12.12"></script>
+<script src="../motore.js?v=208.26.12.26"></script>
+<script src="../natale.js?v=208.26.12.26"></script>
 <script>
 /* v183: il logo ufficiale in vettoriale (dal PDF del marchio): nitido a ogni grandezza */
 const LOGO = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSI4MC4yIDM1My43IDg4Ny4wIDI5Mi42Ij48cGF0aCBmaWxsPSIjZmZmIiBkPSJNIDIxMy44MiA0MTAuMTkgTCAyMTMuODIgNDM4LjI2IEwgMjEzLjYyIDQzOC4yNiBMIDEyMS4xNSA1MzUuMTcgTCAyMTMuODIgNTM1LjE3IEwgMjAyLjk2IDU2My4yNCBMIDgyLjE2IDU2My4yNCBMIDgyLjE2IDUzNS4xNyBMIDgyLjM2IDUzNS4xNyBMIDE3NC44MiA0MzguMjYgTCA4Mi4xNiA0MzguMjYgTCA5My4wMiA0MTAuMTkgWiBNIDIxMy44MiA0MTAuMTkgIi8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTSAzNzcuNjAgNDM4LjI2IEwgMzc3LjYwIDQxMC4xOSBMIDIzOC40MSA0MTAuMTkgTCAyMjcuNTUgNDM4LjI2IEwgMjQ1Ljk0IDQzOC4yNiBMIDI0NS45NCA1NjMuMjQgTCAzNzcuNjAgNTYzLjI0IEwgMzc3LjYwIDUzNS4xNyBMIDI3NC4wMSA1MzUuMTcgTCAyNzQuMDEgNTAwLjc1IEwgMzQ5LjUzIDUwMC43NSBMIDM0OS41MyA0NzIuNjggTCAyNzQuMDEgNDcyLjY4IEwgMjc0LjAxIDQzOC4yNiBaIE0gMzc3LjYwIDQzOC4yNiAiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNIDYxMC4wNCA0MTAuMTkgTCA2MTAuMDQgNTYzLjI0IEwgNTgxLjk4IDU2My4yNCBMIDU4MS45OCA0MzguMjYgTCA1NjMuNTkgNDM4LjI2IEwgNTc0LjQ1IDQxMC4xOSBaIE0gNjEwLjA0IDQxMC4xOSAiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNIDc2MC40MCA0MTAuMTkgTCA3NDkuNTMgNDM4LjI2IEwgNzA4LjYwIDQzOC4yNiBMIDcwOC42MCA1NjMuMjQgTCA2ODAuNTMgNTYzLjI0IEwgNjgwLjUzIDQzOC4yNiBMIDYyOC43NCA0MzguMjYgTCA2MzkuNjAgNDEwLjE5IFogTSA3NjAuNDAgNDEwLjE5ICIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0gODE0LjI0IDQxMC4xOSBMIDgxNC4yNCA0NzIuNjggTCA4ODkuNzYgNDcyLjY4IEwgODg5Ljc2IDQxMC4xOSBMIDkxNy44MyA0MTAuMTkgTCA5MTcuODMgNTYzLjIzIEwgODg5Ljc2IDU2My4yMyBMIDg4OS43NiA1MDAuNzUgTCA4MTQuMjQgNTAwLjc1IEwgODE0LjI0IDU2My4yNCBMIDc4Ni4xNyA1NjMuMjQgTCA3ODYuMTcgNDM4LjI2IEwgNzY3Ljc5IDQzOC4yNiBMIDc3OC42NSA0MTAuMTkgWiBNIDgxNC4yNCA0MTAuMTkgIi8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTSA1MjcuNTQgMzU1LjcxIEwgNTAzLjcwIDQwMi4zMSBMIDUxMy41MCA0MDIuMzEgTCA1MTMuNTAgNTE1LjE2IEwgNDM3Ljk4IDQxMC4yMSBMIDQzNy45OCA0MTAuMTkgTCA0MDIuMzkgNDEwLjE5IEwgMzkxLjUzIDQzOC4yNiBMIDQwOS45MSA0MzguMjYgTCA0MDkuOTEgNTM4LjcxIEwgNDI0Ljc4IDUzOC43MSBMIDQyNC43OCA1NzQuMDMgTCA0NjIuODIgNTE0LjA5IEwgNDM3Ljk4IDUxNC4wOSBMIDQzNy45OCA0NTguMjYgTCA1MTMuNTAgNTYzLjIxIEwgNTEzLjUwIDU2My4yNCBMIDU0MS41NyA1NjMuMjQgTCA1NDEuNTcgNDAyLjMxIEwgNTUxLjM4IDQwMi4zMSBaIE0gNTI3LjU0IDM1NS43MSAiLz48cGF0aCBmaWxsPSIjN2E0OTZjIiBkPSJNIDgyLjE2IDY0My43MyBMIDkxLjQwIDY0My43MyBMIDkxLjQwIDYyMS40NiBMIDEyNS41NCA2MjEuNDYgTCAxMjUuNTQgNjEyLjIyIEwgOTEuNDAgNjEyLjIyIEwgOTEuNDAgNTk5Ljk2IEwgMTI3Ljk1IDU5OS45NiBMIDEyNy45NSA1OTAuNzMgTCA4Mi4xNiA1OTAuNzMgWiBNIDgyLjE2IDY0My43MyAiLz48cGF0aCBmaWxsPSIjN2E0OTZjIiBkPSJNIDE2NC4zMiA2NDMuNzMgTCAxNzMuNTYgNjQzLjczIEwgMTczLjU2IDU5MC43MyBMIDE2NC4zMiA1OTAuNzMgWiBNIDE2NC4zMiA2NDMuNzMgIi8+PHBhdGggZmlsbD0iIzdhNDk2YyIgZD0iTSAyMDkuNjIgNTk5Ljk2IEwgMjMwLjU3IDU5OS45NiBMIDIzMC41NyA2NDMuNzMgTCAyMzkuNzMgNjQzLjczIEwgMjM5LjczIDU5OS45NiBMIDI2MC42MCA1OTkuOTYgTCAyNjAuNjAgNTkwLjczIEwgMjA5LjYyIDU5MC43MyBaIE0gMjA5LjYyIDU5OS45NiAiLz48cGF0aCBmaWxsPSIjN2E0OTZjIiBkPSJNIDMzNy4zMyA2MjcuNTEgTCAzMDMuMzQgNTkzLjQ0IEMgMzAxLjUzIDU5MS42MyAyOTkuNzcgNTkwLjczIDI5OC4wNiA1OTAuNzMgQyAyOTYuODIgNTkwLjczIDI5NS44NiA1OTEuMTggMjk1LjE5IDU5Mi4wOCBDIDI5NC41MSA1OTIuOTkgMjk0LjE4IDU5NC4wNiAyOTQuMTggNTk1LjMwIEwgMjk0LjE4IDY0My43MyBMIDMwMy4zNCA2NDMuNzMgTCAzMDMuMzQgNjA2Ljk0IEwgMzM3LjMzIDY0MS4wOSBDIDMzOS40NSA2NDMuMjEgMzQxLjM3IDY0NC4yOCAzNDMuMDcgNjQ0LjI4IEMgMzQ1LjQwIDY0NC4yOCAzNDYuNTcgNjQyLjU3IDM0Ni41NyA2MzkuMTUgTCAzNDYuNTcgNTkwLjczIEwgMzM3LjMzIDU5MC43MyBaIE0gMzM3LjMzIDYyNy41MSAiLz48cGF0aCBmaWxsPSIjN2E0OTZjIiBkPSJNIDM4NS44MSA2NDMuNzMgTCA0MzEuNjAgNjQzLjczIEwgNDMxLjYwIDYzNC41IEwgMzk1LjA0IDYzNC41IEwgMzk1LjA0IDYyMS40NiBMIDQyOS4xOSA2MjEuNDYgTCA0MjkuMTkgNjEyLjIyIEwgMzk1LjA0IDYxMi4yMiBMIDM5NS4wNCA1OTkuOTYgTCA0MzEuNjAgNTk5Ljk2IEwgNDMxLjYwIDU5MC43MyBMIDM4NS44MSA1OTAuNzMgWiBNIDM4NS44MSA2NDMuNzMgIi8+PHBhdGggZmlsbD0iIzdhNDk2YyIgZD0iTSA1MTkuOTYgNjE1LjE3IEMgNTE2LjU1IDYxMi4yMiA1MTIuMjggNjEwLjc1IDUwNy4xNiA2MTAuNzUgTCA0ODIuMTcgNjEwLjc1IEMgNDgwLjQxIDYxMC43NSA0NzguOTEgNjEwLjI4IDQ3Ny42NyA2MDkuMzUgQyA0NzYuNDIgNjA4LjQyIDQ3NS44MCA2MDcuMTAgNDc1LjgwIDYwNS4zOSBDIDQ3NS44MCA2MDMuNzQgNDc2LjQyIDYwMi40MiA0NzcuNjcgNjAxLjQ0IEMgNDc4LjkxIDYwMC40NSA0ODAuNDEgNTk5Ljk2IDQ4Mi4xNyA1OTkuOTYgTCA1MjIuMTQgNTk5Ljk2IEwgNTIyLjE0IDU5MC43MyBMIDQ4Mi4xNyA1OTAuNzMgQyA0NzcuNTYgNTkwLjczIDQ3My43MSA1OTEuOTkgNDcwLjYwIDU5NC41MyBDIDQ2Ny4yOSA1OTcuMjcgNDY1LjY0IDYwMC44NyA0NjUuNjQgNjA1LjMyIEMgNDY1LjY0IDYwOS44MiA0NjcuMjkgNjEzLjQ0IDQ3MC42MCA2MTYuMTggQyA0NzMuNzEgNjE4LjcyIDQ3Ny41NiA2MTkuOTggNDgyLjE3IDYxOS45OCBMIDUwNy4xNiA2MTkuOTggQyA1MDkuNjkgNjE5Ljk4IDUxMS44NyA2MjAuNTMgNTEzLjY4IDYyMS42MSBDIDUxNS44NSA2MjIuOTEgNTE2Ljk0IDYyNC43NSA1MTYuOTQgNjI3LjEyIEMgNTE2Ljk0IDYyOS41MCA1MTUuODcgNjMxLjM5IDUxMy43NiA2MzIuNzkgQyA1MTEuODkgNjMzLjkzIDUwOS42OSA2MzQuNSA1MDcuMTYgNjM0LjUgTCA0NjYuNzMgNjM0LjUgTCA0NjYuNzMgNjQzLjczIEwgNTA3LjE2IDY0My43MyBDIDUxMi4yOCA2NDMuNzMgNTE2LjU1IDY0Mi4zMSA1MTkuOTYgNjM5LjQ2IEMgNTIzLjUzIDYzNi40MSA1MjUuMzIgNjMyLjM3IDUyNS4zMiA2MjcuMzYgQyA1MjUuMzIgNjIyLjM0IDUyMy41MyA2MTguMjggNTE5Ljk2IDYxNS4xNyAiLz48cGF0aCBmaWxsPSIjN2E0OTZjIiBkPSJNIDYxMS40NCA2MTUuMTcgQyA2MDguMDIgNjEyLjIyIDYwMy43NSA2MTAuNzUgNTk4LjYzIDYxMC43NSBMIDU3My42NCA2MTAuNzUgQyA1NzEuODggNjEwLjc1IDU3MC4zOCA2MTAuMjggNTY5LjE0IDYwOS4zNSBDIDU2Ny45MCA2MDguNDIgNTY3LjI4IDYwNy4xMCA1NjcuMjggNjA1LjM5IEMgNTY3LjI4IDYwMy43NCA1NjcuOTAgNjAyLjQyIDU2OS4xNCA2MDEuNDQgQyA1NzAuMzggNjAwLjQ1IDU3MS44OCA1OTkuOTYgNTczLjY0IDU5OS45NiBMIDYxMy42MSA1OTkuOTYgTCA2MTMuNjEgNTkwLjczIEwgNTczLjY0IDU5MC43MyBDIDU2OS4wMyA1OTAuNzMgNTY1LjE4IDU5MS45OSA1NjIuMDggNTk0LjUzIEMgNTU4Ljc2IDU5Ny4yNyA1NTcuMTEgNjAwLjg3IDU1Ny4xMSA2MDUuMzIgQyA1NTcuMTEgNjA5LjgyIDU1OC43NiA2MTMuNDQgNTYyLjA4IDYxNi4xOCBDIDU2NS4xOCA2MTguNzIgNTY5LjAzIDYxOS45OCA1NzMuNjQgNjE5Ljk4IEwgNTk4LjYzIDYxOS45OCBDIDYwMS4xNyA2MTkuOTggNjAzLjM0IDYyMC41MyA2MDUuMTUgNjIxLjYxIEMgNjA3LjMyIDYyMi45MSA2MDguNDEgNjI0Ljc1IDYwOC40MSA2MjcuMTIgQyA2MDguNDEgNjI5LjUwIDYwNy4zNSA2MzEuMzkgNjA1LjIzIDYzMi43OSBDIDYwMy4zNyA2MzMuOTMgNjAxLjE3IDYzNC41IDU5OC42MyA2MzQuNSBMIDU1OC4yMCA2MzQuNSBMIDU1OC4yMCA2NDMuNzMgTCA1OTguNjMgNjQzLjczIEMgNjAzLjc1IDY0My43MyA2MDguMDIgNjQyLjMxIDYxMS40NCA2MzkuNDYgQyA2MTUuMDEgNjM2LjQxIDYxNi43OSA2MzIuMzcgNjE2Ljc5IDYyNy4zNiBDIDYxNi43OSA2MjIuMzQgNjE1LjAxIDYxOC4yOCA2MTEuNDQgNjE1LjE3ICIvPjxwYXRoIGZpbGw9IiM3YTQ5NmMiIGQ9Ik0gNjg4Ljg2IDU5MC43MyBMIDY3OS42MyA1OTAuNzMgTCA2NzkuNjMgNjQzLjczIEwgNzI1LjM0IDY0My43MyBMIDcyNS4zNCA2MzQuNSBMIDY4OC44NiA2MzQuNSBaIE0gNjg4Ljg2IDU5MC43MyAiLz48cGF0aCBmaWxsPSIjN2E0OTZjIiBkPSJNIDc4Mi4yOCA2MTkuNjcgTCA3OTEuNTkgNjA0LjM5IEwgODAwLjgyIDYxOS42NyBaIE0gNzk2LjAxIDU5Mi4yOCBDIDc5NC41NiA1OTEuMTQgNzkzLjE3IDU5MC41NyA3OTEuODIgNTkwLjU3IEMgNzkwLjU4IDU5MC41NyA3ODkuMTggNTkxLjE2IDc4Ny42MyA1OTIuMzUgQyA3ODYuMzMgNTkzLjM5IDc4NS4zMyA1OTQuNTMgNzg0LjYwIDU5NS43NyBMIDc1NS44MSA2NDMuNjYgTCA3NjcuNjggNjQzLjY2IEwgNzc2LjcxIDYyOC44MyBMIDgwNi4zMyA2MjguODMgTCA4MTUuMjYgNjQzLjY2IEwgODI3LjEzIDY0My43MyBMIDc5OS4wNCA1OTUuNzcgQyA3OTguMjYgNTk0LjQyIDc5Ny4yNSA1OTMuMjYgNzk2LjAxIDU5Mi4yOCAiLz48cGF0aCBmaWxsPSIjN2E0OTZjIiBkPSJNIDkwNS4wMiA2MTEuNTIgQyA5MDMuMDEgNjEyLjQ2IDkwMC43MCA2MTIuOTIgODk4LjEyIDYxMi45MiBMIDg2Ny45MiA2MTIuOTIgTCA4NjcuOTIgNTk5Ljg4IEwgODk4LjEyIDU5OS44OCBDIDkwMC43MCA1OTkuODggOTAzLjAxIDYwMC4zMiA5MDUuMDIgNjAxLjIwIEMgOTA3LjYxIDYwMi4zOSA5MDguOTEgNjA0LjEwIDkwOC45MSA2MDYuMzIgQyA5MDguOTEgNjA4LjYwIDkwNy42MSA2MTAuMzMgOTA1LjAyIDYxMS41MiBNIDkwNC44NyA2MzMuMjUgQyA5MDIuOTAgNjM0LjAzIDkwMC42NSA2MzQuNDIgODk4LjEyIDYzNC40MiBMIDg2Ny45MiA2MzQuNDIgTCA4NjcuOTIgNjIyLjE2IEwgODk4LjEyIDYyMi4xNiBDIDkwMC42MCA2MjIuMTYgOTAyLjg1IDYyMi41NyA5MDQuODcgNjIzLjQwIEMgOTA3LjU2IDYyNC41NCA5MDguOTEgNjI2LjE5IDkwOC45MSA2MjguMzcgQyA5MDguOTEgNjMwLjQ5IDkwNy41NiA2MzIuMTIgOTA0Ljg3IDYzMy4yNSBNIDkxMi4yNCA2MTcuNTAgQyA5MTUuOTYgNjE0LjUwIDkxNy44MyA2MTAuODAgOTE3LjgzIDYwNi40MCBDIDkxNy44MyA2MDMuODIgOTE3LjEzIDYwMS4zOCA5MTUuNzMgNTk5LjEwIEMgOTEyLjExIDU5My40NyA5MDUuNzcgNTkwLjY1IDg5Ni43MiA1OTAuNjUgTCA4NTguNjkgNTkwLjY1IEwgODU4LjY5IDY0My42NiBMIDg5Ni43MiA2NDMuNjYgQyA5MDYuMjQgNjQzLjY2IDkxMi43MSA2NDAuNjggOTE2LjEyIDYzNC43MyBDIDkxNy4yNiA2MzIuNzEgOTE3LjgzIDYzMC41NyA5MTcuODMgNjI4LjI5IEMgOTE3LjgzIDYyNCA5MTUuOTYgNjIwLjQwIDkxMi4yNCA2MTcuNTAgIi8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTSA5NDkuMjUgMzc5LjkxIEMgOTQxLjc5IDM3OS45MSA5MzUuNzMgMzg1Ljk4IDkzNS43MyAzOTMuNDQgQyA5MzUuNzMgNDAwLjkwIDk0MS43OSA0MDYuOTcgOTQ5LjI1IDQwNi45NyBDIDk1Ni43MSA0MDYuOTcgOTYyLjc4IDQwMC45MCA5NjIuNzggMzkzLjQ0IEMgOTYyLjc4IDM4NS45OCA5NTYuNzEgMzc5LjkxIDk0OS4yNSAzNzkuOTEgTSA5NDkuMjUgNDA5LjMyIEMgOTQ1LjAxIDQwOS4zMiA5NDEuMDIgNDA3LjY3IDkzOC4wMiA0MDQuNjcgQyA5MzUuMDIgNDAxLjY3IDkzMy4zNyAzOTcuNjggOTMzLjM3IDM5My40NCBDIDkzMy4zNyAzODkuMjAgOTM1LjAyIDM4NS4yMSA5MzguMDIgMzgyLjIxIEMgOTQxLjAyIDM3OS4yMSA5NDUuMDEgMzc3LjU2IDk0OS4yNSAzNzcuNTYgQyA5NTMuNDkgMzc3LjU2IDk1Ny40OCAzNzkuMjEgOTYwLjQ4IDM4Mi4yMSBDIDk2My40OCAzODUuMjEgOTY1LjEzIDM4OS4yMCA5NjUuMTMgMzkzLjQ0IEMgOTY1LjEzIDM5Ny42OCA5NjMuNDggNDAxLjY3IDk2MC40OCA0MDQuNjcgQyA5NTcuNDggNDA3LjY3IDk1My40OSA0MDkuMzIgOTQ5LjI1IDQwOS4zMiAiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNIDk1MC42MiAzOTIuMzQgQyA5NTAuMjggMzkyLjY5IDk0OS43OCAzOTIuODcgOTQ5LjExIDM5Mi44NyBMIDk0Ni44OCAzOTIuODcgTCA5NDYuODggMzg4Ljg1IEwgOTQ5LjExIDM4OC44NSBDIDk0OS43NyAzODguODUgOTUwLjI4IDM4OS4wMyA5NTAuNjIgMzg5LjM5IEMgOTUwLjk2IDM4OS43NSA5NTEuMTMgMzkwLjI0IDk1MS4xMyAzOTAuODcgQyA5NTEuMTMgMzkxLjUwIDk1MC45NiAzOTEuOTkgOTUwLjYyIDM5Mi4zNCBNIDk1Mi4xMCAzOTQuNzEgQyA5NTIuNDggMzk0LjUzIDk1Mi44MyAzOTQuMzIgOTUzLjE0IDM5NC4wNyBDIDk1My40NiAzOTMuODMgOTUzLjczIDM5My41NCA5NTMuOTUgMzkzLjIxIEMgOTU0LjE3IDM5Mi44NyA5NTQuMzUgMzkyLjQ5IDk1NC40NyAzOTIuMDUgQyA5NTQuNTkgMzkxLjYxIDk1NC42NSAzOTEuMTEgOTU0LjY1IDM5MC41NSBDIDk1NC42NSAzODkuODIgOTU0LjUyIDM4OS4xOSA5NTQuMjYgMzg4LjY0IEMgOTU0LjAxIDM4OC4wOSA5NTMuNjQgMzg3LjYzIDk1My4xNSAzODcuMjYgQyA5NTIuNjcgMzg2Ljg4IDk1Mi4wOCAzODYuNjAgOTUxLjQwIDM4Ni40MSBDIDk1MC43MiAzODYuMjIgOTQ5Ljk2IDM4Ni4xMiA5NDkuMTEgMzg2LjEyIEwgOTQzLjM1IDM4Ni4xMiBMIDk0My4zNSA0MDAuNzYgTCA5NDYuODggNDAwLjc2IEwgOTQ2Ljg4IDM5NS41OSBMIDk0OC43OSAzOTUuNTkgTCA5NTEuMzcgNDAwLjc2IEwgOTU1LjE1IDQwMC43NiBMIDk1NS4xNSA0MDAuNjEgWiBNIDk1Mi4xMCAzOTQuNzEgIi8+PC9zdmc+";
@@ -2019,15 +2154,15 @@ document.querySelectorAll('.zlogo').forEach(i=> i.src = LOGO);
 
 /* ─────────── il volto della mascotte ─────────── */
 /* La faccina e' andata in pensione: sul totem era minuscola dentro la
-   palla e faceva giocattolo. Al suo posto un fumetto d'oro col punto di
+   palla e faceva giocattolo. Al suo posto un fumetto perla (v208) col punto di
    domanda, che dice «qui ci sono le risposte» senza bisogno di leggere. */
 const ICONA_DOMANDE = '<svg class="qico" viewBox="0 0 100 100" aria-hidden="true"><defs>'
-  + '<linearGradient id="qa1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a0"/><stop offset="1" stop-color="#d4af37"/></linearGradient></defs>'
+  + '<linearGradient id="qa1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c99bbb"/></linearGradient></defs>'
   + '<path d="M24 26 h52 a11 11 0 0 1 11 11 v24 a11 11 0 0 1 -11 11 h-28 l-15 13 v-13 h-9 a11 11 0 0 1 -11 -11 v-24 a11 11 0 0 1 11 -11z"'
-  +   ' fill="rgba(212,175,55,.16)" stroke="url(#qa1)" stroke-width="4.5" stroke-linejoin="round"/>'
+  +   ' fill="rgba(201,155,187,.16)" stroke="url(#qa1)" stroke-width="4.5" stroke-linejoin="round"/>'
   + '<path d="M42 42 a8 8 0 1 1 11 7.4 c-2.4 1 -3 2.4 -3 4.6" fill="none" stroke="url(#qa1)" stroke-width="5" stroke-linecap="round"/>'
-  + '<circle cx="50" cy="62" r="3.4" fill="#f3dc8a"/>'
-  + '<path class="sc1" d="M83 12 l1.8 4.6 4.6 1.8 -4.6 1.8 -1.8 4.6 -1.8 -4.6 -4.6 -1.8 4.6 -1.8z" fill="#f6e2a0"/>'
+  + '<circle cx="50" cy="62" r="3.4" fill="#f0d9e8"/>'
+  + '<path class="sc1" d="M83 12 l1.8 4.6 4.6 1.8 -4.6 1.8 -1.8 4.6 -1.8 -4.6 -4.6 -1.8 4.6 -1.8z" fill="#f0d9e8"/>'
   + '<path class="sc2" d="M13 76 l1.3 3.2 3.2 1.3 -3.2 1.3 -1.3 3.2 -1.3 -3.2 -3.2 -1.3 3.2 -1.3z" fill="#e2bdd4"/></svg>';
 document.getElementById('orbs').innerHTML = ICONA_DOMANDE;
 
@@ -2156,9 +2291,9 @@ const QA = [
    regola smette di valere. */
 const TEMI = {
   capire:   {n:'COS\'È ZENITH',    c:'#e2bdd4', r:'169,119,154'},
-  problema: {n:'IL MIO CASO',      c:'#eed37a', r:'230,198,92'},
-  seduta:   {n:'LA SEDUTA',        c:'#8fd3ec', r:'79,184,221'},
-  pratica:  {n:'PRIMA DI VENIRE',  c:'#88d9ae', r:'95,208,138'}
+  problema: {n:'IL MIO CASO',      c:'#d69aaa', r:'214,154,170'},
+  seduta:   {n:'LA SEDUTA',        c:'#a9a2d4', r:'169,162,212'},
+  pratica:  {n:'PRIMA DI VENIRE',  c:'#bfa3cf', r:'191,163,207'}
 };
 const ORDINE_TEMI = ['capire','problema','seduta','pratica'];
 
@@ -2203,40 +2338,40 @@ const IC_BIS = {
   muscoli: '<svg viewBox="0 0 48 48"><path d="M5 20v8M10 14v20M15 17v14M33 17v14M38 14v20M43 20v8M15 24h18"/></svg>',
   energia: '<svg viewBox="0 0 48 48"><path d="M27 4L11 27h12l-3 17 17-24H25z"/></svg>'
 };
-const FZ = {calore:['🔥','Calore','#f5851f'], rulli:['🌀','Rulli 4D','#8fd3ec'], airbag:['💨','Airbag','#e2bdd4'],
-            gz:['🪶','Gravità zero','#5fd08a'], ioni:['✨','Ioni','#b98adf'], piedi:['🦶','Rulli plantari','#8fd3ec']};
+const FZ = {calore:['🔥','Calore','#e59aa0'], rulli:['🌀','Rulli 4D','#c99bbb'], airbag:['💨','Airbag','#e2bdd4'],
+            gz:['🪶','Gravità zero','#a9a2d4'], ioni:['✨','Ioni','#bfa3cf'], piedi:['🦶','Rulli plantari','#c99bbb']};
 const BISOGNI = [
-  {k:'schiena', c:'#dcab63', n:'Schiena e collo', s:'che tirano da ore', goal:'sollievo', gl:'sollievo alla schiena',
+  {k:'schiena', c:'#d69aaa', n:'Schiena e collo', s:'che tirano da ore', goal:'sollievo', gl:'sollievo alla schiena',
    h1:'La schiena<br>ti <span class="gold">tira?</span>', sub:'Calore e rulli lenti lungo la colonna, mentre <b>riposi</b>. <b>Ti rialzi con la schiena sciolta.</b>',
    h2:'La schiena torna<br>al suo <span class="gold">posto.</span>', p:'Ore di scrivania o di guida si fermano lì: fra collo, spalle e lombare. Zenith le scioglie <b>mentre riposi</b>.',
    mom:[['Calore','Il calore scioglie, i rulli lavorano lenti lungo la colonna.'],['Leggerezza','Spalle più basse, schiena sciolta, meno peso addosso.'],['Libertà','Ti alzi con meno tensione su collo e schiena.']],
    fz:[['calore','sulla lombare'],['rulli','lungo la colonna'],['airbag','su spalle e vita'],['gz','la schiena si scarica']],
    q:{activity:'riposo', giornata:'scrivania', zones:['lombare'], goal:'sollievo', mood:'stanco', pressione:'media'}},
-  {k:'gambe', c:'#77b795', n:'Gambe pesanti', s:'gonfie e stanche', goal:'drenaggio', gl:'gambe leggere',
+  {k:'gambe', c:'#a9a2d4', n:'Gambe pesanti', s:'gonfie e stanche', goal:'drenaggio', gl:'gambe leggere',
    h1:'Le gambe<br>ti <span class="gold">pesano?</span>', sub:'Venti minuti <b>di riposo</b>, gambe sopra il cuore e compressione a onde. <b>Esci con le gambe leggere.</b>',
    h2:'Gambe leggere,<br>fino a <span class="gold">sera.</span>', p:'Ore in piedi o seduti, e i liquidi restano giù. Zenith alza le gambe sopra il cuore e le <b>accompagna verso l\'alto</b>.',
    mom:[['Leggerezza','Gambe in alto e compressione a onde, dai piedi in su.'],['Sgonfie','Caviglie e polpacci meno pieni, le scarpe stringono meno.'],['Energia','Arrivi a sera con gambe che non pesano.']],
    fz:[['gz','gambe sopra il cuore'],['airbag','compressione a onde'],['piedi','sotto la pianta'],['rulli','sui polpacci']],
    q:{activity:'riposo', giornata:'inpiedi', zones:['gambe'], goal:'drenaggio', mood:'stanco', pressione:'media'}},
-  {k:'testa', c:'#b98adf', n:'Testa piena', s:'stress e pensieri', goal:'relax', gl:'relax profondo',
+  {k:'testa', c:'#bfa3cf', n:'Testa piena', s:'stress e pensieri', goal:'relax', gl:'relax profondo',
    h1:'Testa<br><span class="gold">piena?</span>', sub:'Venti minuti senza telefono, in <b>gravità zero</b>. Stacchi tu, <b>lavora Zenith.</b>',
    h2:'Stacca la testa.<br>Lavora <span class="gold">Zenith.</span>', p:'Lo stress non resta nella testa: si ferma nei muscoli. Zenith lo scioglie lì, con <b>manovre lente</b> e niente da fare per te.',
    mom:[['Silenzio','Niente telefono, niente decisioni: solo il ritmo della capsula.'],['Calma','Il respiro rallenta, le spalle scendono da sole.'],['Lucidità','Ti svegli con la testa più leggera.']],
    fz:[['ioni','abbassano i giri'],['gz','il corpo si abbandona'],['rulli','manovre lente'],['airbag','avvolgono spalle e braccia']],
    q:{activity:'riposo', giornata:'tranquilla', zones:['cervicale'], goal:'relax', mood:'stressato', pressione:'media'}},
-  {k:'sonno', c:'#7d7ce0', n:'Dormo male', s:'sonno leggero', goal:'sonno', gl:'verso il sonno',
+  {k:'sonno', c:'#9d7fc4', n:'Dormo male', s:'sonno leggero', goal:'sonno', gl:'verso il sonno',
    h1:'Dormi<br><span class="gold">male?</span>', sub:'Un dondolio lento e manovre lentissime: il corpo <b>abbassa i giri</b> e la sera cambia.',
    h2:'Una sera più<br><span class="gold">tranquilla.</span>', p:'Il sonno comincia prima di andare a letto. Zenith rallenta il corpo con un <b>dondolio lento</b> e manovre lentissime.',
    mom:[['Dondolio','Movimenti lenti, come un\'amaca: il corpo si lascia andare.'],['Sonno','La sera arriva più calma, ti addormenti prima.'],['Riposo','Ti svegli con la sensazione di aver dormito davvero.']],
    fz:[['ioni','preparano il sonno'],['rulli','lentissimi'],['gz','gambe in alto'],['airbag','pressione dolce']],
    q:{activity:'riposo', giornata:'tranquilla', zones:[], zmode:'nessuna', goal:'sonno', mood:'stanco', pressione:'dolce'}},
-  {k:'muscoli', c:'#c98ab0', n:'Muscoli stanchi', s:'dopo l\'allenamento', goal:'recupero', gl:'recupero muscolare',
+  {k:'muscoli', c:'#c4839f', n:'Muscoli stanchi', s:'dopo l\'allenamento', goal:'recupero', gl:'recupero muscolare',
    h1:'Muscoli<br>a <span class="gold">pezzi?</span>', sub:'Dopo l\'allenamento Zenith porta <b>sangue nuovo</b> dove hai lavorato. <b>Domani lo senti.</b>',
    h2:'L\'allenamento<br>diventa <span class="gold">risultato.</span>', p:'Il muscolo cresce nelle ore dopo il carico. Zenith porta <b>sangue nuovo</b> dove hai lavorato, mentre sei sdraiato.',
    mom:[['Defaticamento','Rulli e compressione sciolgono quello che hai contratto.'],['Morbidi','Muscoli meno pieni, la stanchezza buona.'],['Pronto','Meno rigidità: hai voglia di tornare ad allenarti.']],
    fz:[['rulli','dove hai lavorato'],['airbag','gambe, glutei, braccia'],['calore','sangue nuovo'],['gz','le gambe si scaricano']],
    q:{activity:'ems', zones:['gambe','glutei'], goal:'recupero', mood:'dolorante', pressione:'media'}},
-  {k:'energia', c:'#e0997d', n:'Mi serve energia', s:'una carica vera', goal:'energia', gl:'energia',
+  {k:'energia', c:'#e8a2c0', n:'Mi serve energia', s:'una carica vera', goal:'energia', gl:'energia',
    h1:'Ti serve<br>una <span class="gold">carica?</span>', sub:'Ritmo vivace, postura attiva, rulli rapidi sotto i piedi: <b>venti minuti e riparti.</b>',
    h2:'Venti minuti<br>e <span class="gold">riparti.</span>', p:'Quando la giornata ti svuota, Zenith cambia ritmo: <b>manovre vivaci</b> e rulli sotto i piedi rimettono in moto il circolo.',
    mom:[['Sveglia','Ritmo vivo, i rulli lavorano rapidi.'],['Carica','Gambe che girano, testa sveglia.'],['Costanza','La settimana ti pesa meno.']],
@@ -2415,11 +2550,11 @@ function apriBisognoCorrente(){
    sempre, l'invito al check-in.
    ══════════════════════════════════════════════════════════════ */
 const ELEMENTI = {
-  calore: {ic:'🔥', c:'#f5851f', t:'Calore', s:'sulla zona lombare',
+  calore: {ic:'🔥', c:'#e59aa0', t:'Calore', s:'sulla zona lombare',
     p:'Un pannello in fibra di carbonio scalda la parte bassa della schiena. Il calore scioglie i muscoli e prepara il lavoro dei rulli: la tensione si allenta proprio dove nasce.',
     senti:'Un tepore che si allarga piano, mai bruciante.',
     quando:'Nelle sedute per la schiena e per il sollievo. Se lo trovi troppo caldo, la volta dopo si spegne da solo.'},
-  gz: {ic:'🪶', c:'#5fd08a', t:'Gravità zero', s:'le gambe sopra il cuore',
+  gz: {ic:'🪶', c:'#a9a2d4', t:'Gravità zero', s:'le gambe sopra il cuore',
     p:'La capsula si inclina e porta le gambe sopra il livello del cuore. La colonna si scarica, il peso si distribuisce e il sangue torna su più facilmente.',
     senti:'Lo schienale che si inclina piano, e una leggerezza strana: come galleggiare.',
     quando:'Per gambe pesanti, drenaggio e relax. La regola il tuo operatore prima di partire.'},
@@ -2427,28 +2562,28 @@ const ELEMENTI = {
     p:'Cuscini d\'aria che si gonfiano e si sgonfiano a onde, come una pressoterapia: avvolgono spalle, braccia, fianchi e gambe e accompagnano i liquidi verso l\'alto.',
     senti:'Una stretta morbida che sale e scende, a tempo, come un abbraccio.',
     quando:'In quasi tutte le sedute. La forza va dalla più dolce alla più decisa, e si può fare anche solo aria, senza rulli.'},
-  rulli: {ic:'🌀', c:'#8fd3ec', t:'Rulli 4D', s:'due bracci, come quattro mani',
+  rulli: {ic:'🌀', c:'#c99bbb', t:'Rulli 4D', s:'due bracci, come quattro mani',
     p:'Dentro lo schienale ci sono due bracci con i rulli: uno in 4D sulla parte alta, uno in 3D sulla parte bassa. I rulli non scorrono soltanto: entrano ed escono con la profondità giusta per te.',
     senti:'Mani che impastano, premono, picchiettano: sei tecniche diverse, dalla più delicata alla più profonda.',
     quando:'In ogni seduta di massaggio completo. Negli ultimi minuti il tuo operatore può portarli su un punto preciso.'},
-  piedi: {ic:'🦶', c:'#8fd3ec', t:'Rulli gambe e piedi', s:'polpacci e pianta del piede',
+  piedi: {ic:'🦶', c:'#c99bbb', t:'Rulli gambe e piedi', s:'polpacci e pianta del piede',
     p:'Rulli dedicati frizionano i polpacci e lavorano sotto la pianta del piede, dove si accumula la stanchezza di chi sta in piedi tutto il giorno.',
     senti:'Una pressione profonda sotto i piedi, e un massaggio che risale i polpacci.',
     quando:'Dopo EMS2 e Vacutherm, per le gambe pesanti e quando serve una carica.'},
-  ioni: {ic:'✨', c:'#b98adf', t:'Ioni negativi', s:'l\'aria fresca del mare',
+  ioni: {ic:'✨', c:'#bfa3cf', t:'Ioni negativi', s:'l\'aria fresca del mare',
     p:'La capsula arricchisce l\'aria che respiri di ioni negativi, come succede vicino al mare o dopo un temporale.',
     senti:'Niente: non si sentono e non si vedono. Rendono solo più fresca l\'aria intorno a te.',
     quando:'Nelle sedute di relax e di sonno, quando la testa ha bisogno di staccare.'}
 };
 const INFO = {
-  capsula: {ic:'🛸', c:'#e6c65c', k:'LA CAPSULA ZENITH', t:'Sei elementi,<br>una seduta sola.', s:'Tocca un elemento per scoprire cosa fa',
+  capsula: {ic:'🛸', c:'#c99bbb', k:'LA CAPSULA ZENITH', t:'Sei elementi,<br>una seduta sola.', s:'Tocca un elemento per scoprire cosa fa',
     p:'Zenith non è una poltrona con un tasto: è una capsula che combina sei elementi, ognuno regolato a parte. Le tue risposte decidono quali si accendono e quanto: <b>20,3 milioni di combinazioni</b>, e la tua nasce oggi.', grid:true},
   sdraiato: {ic:'🛋️', c:'#e2bdd4', k:'COME SI FA', t:'Senza<br>spogliarti.', s:'Non serve cambiarti',
     p:'Ti sdrai così come sei, e al resto pensa il tuo operatore: sistema la posizione, imposta la capsula e resta a un passo da te.',
     righe:[['⌚','Togli orologio, bracciali e collane'],['👖','Svuota le tasche'],['👕','Tieni i tuoi vestiti, comodi'],['🧦','Togli le scarpe: i calzini antiscivolo te li diamo noi']]},
-  durata: {ic:'⏱', c:'#7ecbe8', k:'QUANTO DURA', t:'Da 20<br>a 30 minuti.', s:'Il tempo giusto lo decide Zenith',
+  durata: {ic:'⏱', c:'#a9a2d4', k:'QUANTO DURA', t:'Da 20<br>a 30 minuti.', s:'Il tempo giusto lo decide Zenith',
     p:'La durata nasce da come stai oggi: venti minuti per una carica o un relax veloce, fino a trenta per un recupero profondo. La prima volta sono quindici minuti, tutti dolci, con ogni sensazione spiegata prima che arrivi.'},
-  misura: {ic:'✦', c:'#e6c65c', k:'SU MISURA', t:'Il tuo protocollo<br>ha un nome.', s:'Ogni combinazione si chiama in modo diverso',
+  misura: {ic:'✦', c:'#dcb3cd', k:'SU MISURA', t:'Il tuo protocollo<br>ha un nome.', s:'Ogni combinazione si chiama in modo diverso',
     p:'Poche domande su come stai oggi, e la capsula compone la tua seduta fra <b>20,3 milioni di combinazioni</b>. Ognuna ha un nome solo suo, in tre parole: lo leggi alla fine del check-in, e se ti è piaciuta si ripete identica.', esempio:true}
 };
 function apriInfo(k){
@@ -2475,7 +2610,7 @@ function apriNome(nome){
     + (acc.length ? '<div class="zigrid">' + acc.map(e => { const y = ELEMENTI[e];
         return '<div class="zit" style="--c:' + y.c + '" onclick="apriInfo(\'' + e + '\')"><span class="e">' + y.ic + '</span><b>' + y.t + '</b><small>acceso</small><span class="zpast">›</span></div>'; }).join('') + '</div>' : '')
     + '<div class="ziex"><small>È NATO OGGI IN CAPSULA</small><span>Ogni nome è una combinazione sola. Il tuo nasce dalle tue risposte.</span></div>';
-  scheda('#e6c65c', '✦', '', 'CATEGORIA ' + esc((P.o || r.prog).toUpperCase()), '<span class="gold">' + esc(nome) + '</span>', 'un protocollo fatto oggi', corpo);
+  scheda('#dcb3cd', '✦', '', 'CATEGORIA ' + esc((P.o || r.prog).toUpperCase()), '<span class="gold">' + esc(nome) + '</span>', 'un protocollo fatto oggi', corpo);
 }
 function scheda(c, ic, anim, kicker, tit, sot, corpo){
   const v = document.getElementById('zinfo');
@@ -2556,6 +2691,7 @@ function apriBisogno(k){
     + '<div class="zcta2" onclick="startCheck(\'' + b.goal + '\')"><span><div class="t1">La voglio provare</div>'
     + '<div class="t2">Fai il check-in: «' + b.gl + '» è già scelto</div></span><span class="vai">›</span></div>';
   go('scopri');
+  stringiNome(document.querySelector('#zscopri .znasce .nm'), 46);
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -2648,8 +2784,16 @@ function disegnaComponi(cambio){
     + '<div class="t2">Un solo passo: scrivi il tuo nome, e il tuo operatore lo trova pronto</div></span><span class="vai">›</span></div>';
   /* v207 · il nome sta sempre su una riga: se e' lungo si stringe quanto
      basta (prima un nome lungo andava a capo e la scheda usciva dallo schermo) */
-  const nm = document.getElementById('zcnome');
-  if(nm){ let f = 66; while(f > 36 && nm.scrollWidth > nm.clientWidth){ f -= 2; nm.style.fontSize = f + 'px'; } }
+  stringiNome(document.getElementById('zcnome'), 50);
+}
+/* v208 · parte dalla misura del foglio di stile e scende finche' il nome sta
+   su una riga; si rifa' quando arriva il carattere largo (Michroma), che al
+   primo avvio puo' caricarsi un attimo dopo */
+function stringiNome(nm, da){
+  if(!nm) return;
+  const fai = ()=>{ let f = da; nm.style.fontSize = f + 'px'; while(f > 26 && nm.scrollWidth > nm.clientWidth){ f -= 2; nm.style.fontSize = f + 'px'; } };
+  fai();
+  if(document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(()=>{ if(nm.isConnected) fai(); });
 }
 /* ── il check-in di un solo passo ── */
 let RAPIDO = false;
@@ -3445,10 +3589,10 @@ function sagoma(vista){
    testa da mesi, e due sistemi che chiamano lo stesso macchinario con
    due colori diversi si contraddicono a vicenda.
    «A riposo» non e' un macchinario e di la' non esiste: quello e'
-   l'unico che ho scelto io, viola — l'unico porpora freddo che non si
-   confonde con gli altri quattro ne' con l'oro degli inviti. */
+   l'unico che ho scelto io: dalla v208 e' il malva di Zenith, perche' chi
+   non si allena viene per la capsula. Gli altri quattro non si toccano. */
 const COL_MAC = {ems:'#2FC4C4', matrix:'#F5851F', vacufit:'#DC1E78',
-                  ems2:'#EE3355', riposo:'#B98ADF'};
+                  ems2:'#EE3355', riposo:'#C99BBB'};
 /* Le descrizioni dicono COSA FA GUADAGNARE quel macchinario, e le zone
    che ne beneficiano per nome — non cosa lascia in sospeso. Chi legge
    ha appena finito di allenarsi: se il foglio gli racconta un debito,
@@ -3703,26 +3847,26 @@ function rispostaDi(k){
    emoji, titolo e una riga sotto, ognuna col suo colore. Un tocco e si va
    avanti. [valore, emoji, titolo, riga sotto, colore] */
 const CARTE = {
-  giornata: [['guida','🚗','Ore alla guida','auto, furgone, viaggi: schiena e collo bloccati','#dcab63'],
-             ['scrivania','💻','Ore alla scrivania','computer e sedia: collo e spalle che tirano','#8fb2c9'],
-             ['inpiedi','🧍','In piedi tutto il giorno','negozio, cucina, corsia: gambe e piedi stanchi','#77b795'],
-             ['fisico','📦','Lavoro fisico','pesi, scale, sforzo: muscoli affaticati','#c98ab0'],
-             ['tranquilla','🌿','Giornata tranquilla','niente di particolare da recuperare','#5fd08a']],
-  goal: [['recupero','💪','Muscoli freschi','hai fatto fatica e vuoi recuperare','#c98ab0'],
-         ['sollievo','🎯','Sollievo','c\'è un punto preciso che tira','#dcab63'],
-         ['drenaggio','💧','Gambe leggere','gambe pesanti o gonfie','#77b795'],
-         ['relax','🧘','Staccare','testa libera, corpo sciolto','#b98adf'],
-         ['sonno','🌙','Dormire meglio','una sera più tranquilla','#7d7ce0'],
-         ['energia','☀️','Energia','una carica per ripartire','#e0997d']],
-  mood: [['sereno','🙂','In pace','sto bene, nessun fastidio','#5fd08a'],
-         ['stanco','🥱','Senza energie','la giornata mi ha svuotato','#7d7ce0'],
-         ['stressato','😣','Sotto stress','testa piena, nervi tesi','#b98adf'],
-         ['dolorante','😖','Muscoli doloranti','doloranti o rigidi','#c98ab0'],
-         ['carico','🔥','Energia a mille','tanta voglia di muovermi','#e0997d']],
-  pressione: [['abituale','⚖️','Come sempre','come l\'ultima volta: va bene così','#e6c65c'],
+  giornata: [['guida','🚗','Ore alla guida','auto, furgone, viaggi: schiena e collo bloccati','#d69aaa'],
+             ['scrivania','💻','Ore alla scrivania','computer e sedia: collo e spalle che tirano','#bfa3cf'],
+             ['inpiedi','🧍','In piedi tutto il giorno','negozio, cucina, corsia: gambe e piedi stanchi','#a9a2d4'],
+             ['fisico','📦','Lavoro fisico','pesi, scale, sforzo: muscoli affaticati','#c4839f'],
+             ['tranquilla','🌿','Giornata tranquilla','niente di particolare da recuperare','#e2bdd4']],
+  goal: [['recupero','💪','Muscoli freschi','hai fatto fatica e vuoi recuperare','#c4839f'],
+         ['sollievo','🎯','Sollievo','c\'è un punto preciso che tira','#d69aaa'],
+         ['drenaggio','💧','Gambe leggere','gambe pesanti o gonfie','#a9a2d4'],
+         ['relax','🧘','Staccare','testa libera, corpo sciolto','#bfa3cf'],
+         ['sonno','🌙','Dormire meglio','una sera più tranquilla','#9d7fc4'],
+         ['energia','☀️','Energia','una carica per ripartire','#e8a2c0']],
+  mood: [['sereno','🙂','In pace','sto bene, nessun fastidio','#e2bdd4'],
+         ['stanco','🥱','Senza energie','la giornata mi ha svuotato','#9d7fc4'],
+         ['stressato','😣','Sotto stress','testa piena, nervi tesi','#bfa3cf'],
+         ['dolorante','😖','Muscoli doloranti','doloranti o rigidi','#d69aaa'],
+         ['carico','🔥','Energia a mille','tanta voglia di muovermi','#e8a2c0']],
+  pressione: [['abituale','⚖️','Come sempre','come l\'ultima volta: va bene così','#dcb3cd'],
               ['dolce','🪶','Più dolce','oggi è una giornata delicata','#e2bdd4'],
-              ['decisa','💎','Più decisa','voglio sentire il lavoro in profondità','#8fd3ec']],
-  aria: [['completo','🌀','Massaggio completo','rulli e aria insieme: il più profondo','#8fd3ec'],
+              ['decisa','💎','Più decisa','voglio sentire il lavoro in profondità','#c4839f']],
+  aria: [['completo','🌀','Massaggio completo','rulli e aria insieme: il più profondo','#c99bbb'],
          ['soloaria','💨','Solo aria','solo compressione, come una pressoterapia','#e2bdd4']]
 };
 /* ── LE CINQUE SEQUENZE, ANCHE AL TOTEM ──
@@ -4199,7 +4343,7 @@ function premiStato(clienteId, oggi){
   return {n, k, tappa: tappa(k), manca: k - n, mancaDopoOggi: k - n - 1, scade, scaduto: ora > scade,
           daUsare: miei.length + ricevuti.length};
 }
-const FESTA_COLORI = ['#e6c65c','#f3dc8a','#e2bdd4','#b584a6','#7ecbe8','#88d9ae','#ffffff'];
+const FESTA_COLORI = ['#e6c65c','#f3dc8a','#e2bdd4','#b584a6','#7a496c','#f0d9e8','#ffffff'];
 function coriandoli(durata){
   if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cv = document.createElement('canvas');
@@ -4275,13 +4419,13 @@ function finisci(){
   document.getElementById('dmin').textContent = S.timer + ' minuti di riposo. Lascia lavorare Zenith.';
   /* gli elementi che oggi si accendono per lui: i colori sono quelli
      della vetrina, cosi' li riconosce */
-  const acc = [S.calore && ['🔥 Calore','#f5851f'], S.ioni && ['✨ Ioni','#b98adf'], S.zerog && ['🪶 Gravità zero','#5fd08a'],
-    (S.polpacci || S.plantari) && ['🦵 Rulli gambe e piedi','#8fd3ec'], r.pr.soloAria && ['💨 Solo aria','#e2bdd4']].filter(Boolean);
+  const acc = [S.calore && ['🔥 Calore','#e59aa0'], S.ioni && ['✨ Ioni','#bfa3cf'], S.zerog && ['🪶 Gravità zero','#a9a2d4'],
+    (S.polpacci || S.plantari) && ['🦵 Rulli gambe e piedi','#c99bbb'], r.pr.soloAria && ['💨 Solo aria','#e2bdd4']].filter(Boolean);
   /* gli airbag che ha chiesto spenti: Zenith se lo ricorda, e glielo dice */
   const sp = r.pr.prog === 'P23' ? [] : MOTORE.zoneSpente(r.pr.spente);
   if(sp.length) acc.push(['⊘ Airbag spenti: ' + sp.map(k => MOTORE.ARIA_NOME[k]).join(', '), '#e2bdd4']);
-  const zone = D.zones.length ? D.zones.map(z=> ['🎯 ' + ZNOME(z), '#e6c65c'])
-    : [[D.zmode === 'totale' ? '🧍 Tutto il corpo' : '✨ Decide Zenith', '#e6c65c']];
+  const zone = D.zones.length ? D.zones.map(z=> ['🎯 ' + ZNOME(z), '#dcb3cd'])
+    : [[D.zmode === 'totale' ? '🧍 Tutto il corpo' : '✨ Decide Zenith', '#dcb3cd']];
   document.getElementById('dchips').innerHTML = zone.concat(acc).map(([t,c])=>
     '<span style="--c:' + c + '">' + t + '</span>').join('');
   /* chi lo segue ha un nome: «Raffaele ti chiama» vale piu' di «il tuo
@@ -4339,14 +4483,14 @@ const PROGRAMMI = {
   P24:{o:'Customize', d:'Programma costruito su misura per il cliente e salvato (6 slot)'}
 };
 const FAMIGLIE = {
-  Z1:{name:'Zenith Benvenuto',      color:'#c3cad4'},
+  Z1:{name:'Zenith Benvenuto',      color:'#ddd3da'},
   Z2:{name:'Zenith Recupero',       color:'#b3799a'},
-  Z3:{name:'Zenith Gambe Leggere',  color:'#77b795'},
-  Z4:{name:'Zenith Schiena',        color:'#dcab63'},
-  Z5:{name:'Zenith Collo & Spalle', color:'#8fb2c9'},
-  Z6:{name:'Zenith Sonno & Relax',  color:'#7d7ce0'},
-  Z7:{name:'Zenith Energia',        color:'#e0997d'},
-  Z8:{name:'Zenith Total Body',     color:'#9aa66f'},
+  Z3:{name:'Zenith Gambe Leggere',  color:'#a9a2d4'},
+  Z4:{name:'Zenith Schiena',        color:'#d69aaa'},
+  Z5:{name:'Zenith Collo & Spalle', color:'#bfa3cf'},
+  Z6:{name:'Zenith Sonno & Relax',  color:'#8a68b2'},
+  Z7:{name:'Zenith Energia',        color:'#e8a2c0'},
+  Z8:{name:'Zenith Total Body',     color:'#a7909e'},
   Z9:{name:'Zenith Su Misura',      color:'#f0cfe2'}
 };
 /* La domanda «massaggio completo o solo aria» si fa solo quando la
@@ -4675,7 +4819,7 @@ setInterval(guardaSeCeNeUnaNuova, CONTROLLO_VERSIONE);
 /* Il numero della vetrina: lo stesso del gestionale, cosi' guardando i
    due schermi si sa subito se stanno alla stessa pagina. Si vede in
    fondo alla vetrina, sotto le righe del backup. */
-const VETRINA_VERSION = 'v207.26.12(12)';
+const VETRINA_VERSION = 'v208.26.12(26)';
 
 /* ─────────── si parte ─────────── */
 rigaBackup();
